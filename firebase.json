@@ -4,7 +4,7 @@
   "hosting": {
     "site": "mec-cantele",
     "public": ".",
-    "ignore": ["**/.*", "**/node_modules/**", "**/!(*.html|*.js)"],
+    "ignore": ["firebase.json", "firestore.rules", "firebase-debug*.log", "**/.*", "**/node_modules/**"],
     "headers": [{
       "source": "**",
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
