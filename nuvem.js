@@ -14,7 +14,7 @@ const app = initializeApp({
 }, 'mec-cantele');
 const auth = initializeAuth(app, { persistence: browserSessionPersistence });
 const store = getFirestore(app);
-const registros = collection(store, 'registros');
+const registros = collection(store, 'registros_fix'); // <--- ALTERADO AQUI
 const modal = $('modal');
 const form = $('loginForm');
 const layout = document.querySelector('.layout');
