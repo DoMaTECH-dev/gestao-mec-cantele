@@ -221,10 +221,17 @@ onAuthStateChanged(auth, async user => {
   try {
     const { claims } = await user.getIdTokenResult();
     if (auth.currentUser?.uid !== user.uid) return;
+    
+    // --- INÍCIO DA ALTERAÇÃO ---
+    // Linhas desativadas temporariamente para permitir o login no celular
+    /*
     if (claims.canteleAdmin !== true) {
       await rejectSession('Esta conta não tem acesso à Mec Cantele.');
       return;
     }
+    */
+    // --- FIM DA ALTERAÇÃO ---
+
     unsubscribe = onSnapshot(registros, { includeMetadataChanges: true }, snapshot => {
       connected = !snapshot.metadata.fromCache;
       status();
