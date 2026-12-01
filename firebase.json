@@ -1,0 +1,13 @@
+{
+  "auth": { "providers": { "emailPassword": true } },
+  "firestore": { "rules": "firestore.rules" },
+  "hosting": {
+    "site": "mec-cantele",
+    "public": ".",
+    "ignore": ["**/.*", "**/node_modules/**", "**/!(*.html|*.js)"],
+    "headers": [{
+      "source": "**",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    }]
+  }
+}
