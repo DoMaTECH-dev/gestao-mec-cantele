@@ -14,7 +14,7 @@ const app = initializeApp({
 }, 'mec-cantele');
 const auth = initializeAuth(app, { persistence: browserSessionPersistence });
 const store = getFirestore(app);
-const registros = collection(store, 'registros_fix'); // <--- ALTERADO AQUI
+const registros = collection(store, 'registros');
 const modal = $('modal');
 const form = $('loginForm');
 const layout = document.querySelector('.layout');
@@ -243,7 +243,10 @@ onAuthStateChanged(auth, async user => {
       latest = snapshot;
       showLatest();
       document.body.classList.add('authenticated');
-    }, () => rejectSession('Não foi possível abrir os dados da oficina. Confira a conexão e entre novamente.'));
+    }, error => {
+      console.error('Firestore: falha ao carregar registros', error.code, error);
+      return rejectSession(error.code === 'permission-denied' ? 'A conta não tem permissão para acessar os dados da oficina.' : 'Não foi possível abrir os dados da oficina. Confira a conexão e entre novamente.');
+    });
   } catch {
     await rejectSession('Não foi possível validar a sessão. Tente novamente.');
   }
