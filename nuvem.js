@@ -190,7 +190,7 @@ form.onsubmit = async event => {
   $('entrar').disabled = true;
   $('loginError').textContent = 'Entrando…';
   try {
-    await signInWithEmailAndPassword(auth, username === 'admin' ? 'admin@mec-cantele.app' : username, $('loginPass').value);
+    await signInWithEmailAndPassword(auth, username === 'admin' ? 'cantelegestao@gmail.com' : username, $('loginPass').value);
   } catch (error) {
     $('loginError').textContent = error.code === 'auth/network-request-failed'
       ? 'Sem conexão. Confira a internet e tente novamente.' : 'Não foi possível entrar. Confira o usuário e a senha.';
