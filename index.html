@@ -157,7 +157,7 @@ body.authenticated>.layout,body.authenticated>footer{position:relative;z-index:1
 </svg>
 </div><div class="loginWrap">
 <div class="loginIdentity"><img data-cantele width="300" height="234" alt="Mec Cantele — emblema dos pistões"><p>Manutenção de veículos e máquinas</p></div>
-<div class="loginCard"><h1>Gabriel Cantele</h1><p>Mec Cantele • Gestão de oficina</p><h3 style="margin-top:28px">Acesse sua conta</h3><form id="loginForm"><label>Usuário<input id="loginUser" autocomplete="username" placeholder="Digite seu usuário" required></label><label for="loginPass">Senha</label><div class="passwordRow"><input id="loginPass" type="password" autocomplete="current-password" placeholder="Digite sua senha" required><button type="button" class="secondary" id="togglePass" aria-label="Mostrar senha">Mostrar</button></div><button class="primary" type="submit" id="entrar" disabled>Entrar no sistema</button><p id="loginError" class="loginError" role="alert"></p></form><small>Acesso restrito ao administrador</small><div class="loginFooter">Desenvolvido por DoMaTECH</div></div></div></section><div class="appBg" aria-hidden="true">
+<div class="loginCard"><h1>Gabriel Cantele</h1><p>Mec Cantele • Gestão de oficina</p><h3 style="margin-top:28px">Acesse sua conta</h3><form id="loginForm"><label>Usuário<input id="loginUser" autocomplete="username" placeholder="Digite seu usuário" required></label><label for="loginPass">Senha</label><div class="passwordRow"><input id="loginPass" type="password" autocomplete="current-password" placeholder="Digite sua senha" required><button type="button" class="secondary" id="togglePass" aria-label="Mostrar senha">Mostrar</button></div><button class="primary" type="submit" id="entrar" disabled>Entrar no sistema</button><p id="loginError" class="loginError" role="alert"></p></form><small>Modo local provisório • sem autenticação</small><div class="loginFooter">Desenvolvido por DoMaTECH</div></div></div></section><div class="appBg" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
 <g fill="none" stroke="#8fa9c9" stroke-linecap="round" stroke-linejoin="round" opacity=".05">
 <g transform="translate(1010 690)" stroke-width="1.4"><circle r="36"/><circle r="14"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(0)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(30)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(60)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(90)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(120)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(150)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(180)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(210)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(240)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(270)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(300)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(330)"/></g>
@@ -186,7 +186,7 @@ function config(){
     <p><strong>${esc(c.nome)}</strong> • ${esc(c.fantasia)}</p>
     <p>${c.cnpj?'CNPJ: '+esc(c.cnpj):'<span class="cloudNote">CNPJ ainda não informado.</span>'}</p>
     <button class="primary" onclick="editarEmpresa()">Editar dados da oficina</button></section>
-    <section class="panel"><h3>Dados e backup</h3><p>Clientes, orçamentos e serviços são gravados no Firebase da Mec Cantele.</p>
+    <section class="panel"><h3>Dados e backup</h3><p>Clientes, orçamentos e serviços são gravados somente neste navegador. Exporte backups regularmente.</p>
     <button class="secondary" onclick="backup()">Exportar backup</button>
     ${temDadosAnteriores()?'<button class="secondary" onclick="importarAnteriores()">Importar cadastros deste navegador</button>':''}</section>`;
 }
@@ -325,8 +325,29 @@ async function pdfBudget(mode){
 function finalService(id){const o=db.ordens.find(x=>x.id===id), b=db.orcamentos.find(x=>x.id===o.orcamento)||{};budget();const f=$('bf');f.dataset.final='1';f.dataset.numero=b.numero||o.id;f.cliente.value=o.cliente;f.veiculo.value=o.veiculo;f.data.value=o.finalData||today();f.descricao.value=o.descricao||'';f.pagamento.value=b.pagamento||'';f.obs.value=o.finalObs||'';f.desconto.value=o.finalDesconto??b.desconto??0;$('items').innerHTML='';(o.itens?.length?o.itens:[{}]).forEach(addline);$('modal').querySelector('h2').textContent='Materiais utilizados — Ordem de serviço';f.querySelector('button.primary').textContent=o.baixa?'Serviço finalizado':'Confirmar utilização e finalizar';f.querySelector('button.primary').disabled=!!o.baixa; if(o.baixa){f.querySelectorAll('input,select,textarea').forEach(x=>x.disabled=true);f.querySelectorAll('button').forEach(x=>{if(/Adicionar|×/.test(x.textContent))x.disabled=true});f.querySelectorAll('input,select,textarea').forEach(x=>{x.disabled=false;x.style.pointerEvents='none';x.tabIndex=-1;x.addEventListener('keydown',e=>e.preventDefault())})}f.onsubmit=e=>{e.preventDefault();if(o.baixa)return;const r=budgetData(), usage=new Map();for(const x of r.itens.filter(x=>x.kind!=='Serviço')){const matches=db.estoque.filter(z=>z.nome.trim().toLowerCase()===x.desc.trim().toLowerCase());if(matches.length>1){alert('Nome duplicado no estoque: '+x.desc);return}if(matches.length===1)usage.set(matches[0],(usage.get(matches[0])||0)+x.qty);else if(!confirm('Item sem cadastro no estoque: '+x.desc+'. Confirmar como material externo?'))return}for(const [z,q] of usage)if(+z.quantidade<q){alert('Estoque insuficiente: '+z.nome);return}if(!confirm('Confirmar materiais utilizados e dar baixa no estoque?'))return;const alteracoes=Array.from(usage,([z,q])=>registro('estoque',{...z,quantidade:+z.quantidade-q}));
 alteracoes.push(registro('ordens',{...o,itens:r.itens,descricao:r.descricao,valor:r.total,status:'Finalizado',baixa:true,finalData:r.data,finalObs:r.obs,finalDesconto:r.desconto}));
 gravar(alteracoes)};}
-</script><script type="module">
-import('./nuvem.js').catch(()=>{
-  document.getElementById('loginError').textContent='Não foi possível conectar ao Firebase. Confira a internet e recarregue a página.';
-});
+</script><script>
+(function(){
+const key='mec-cantele-offline-v1';
+function load(){const raw=localStorage.getItem(key);if(!raw)return oficinaVazia();const data=JSON.parse(raw);return {...oficinaVazia(),...data};}
+window.temDadosAnteriores=()=>false;
+window.importarAnteriores=()=>{};
+window.gravar=async function(changes,destination=page){
+try{
+const next=load();
+for(const {grupo,id,dados} of changes){
+if(grupo==='config'){if(dados)next.config={...next.config,...dados};continue;}
+if(!grupos.includes(grupo))throw Error('Grupo inválido');
+next[grupo]=next[grupo].filter(x=>String(x.id)!==String(id));
+if(dados)next[grupo].push(dados);
+}
+localStorage.setItem(key,JSON.stringify(next));db=next;
+}catch(e){alert('Não foi possível salvar localmente. '+e.message);return false;}
+if($('modal').open)$('modal').close();nav(destination);return true;
+};
+function openLocal(){try{db=load();document.body.classList.add('authenticated');$('syncStatus').textContent='Modo local • dados somente neste navegador • sem autenticação';nav('agenda');}catch(e){$('loginError').textContent='Falha ao abrir armazenamento local: '+e.message;}}
+$('loginForm').innerHTML='<p>Modo provisório offline, sem autenticação. Utilize somente em dispositivo privado.</p><button type="submit" class="primary">Abrir sistema local</button>';
+$('loginForm').onsubmit=e=>{e.preventDefault();openLocal();};
+$('logoutBtn').onclick=()=>{db=oficinaVazia();$('main').replaceChildren();$('nav').replaceChildren();document.body.classList.remove('authenticated');};
+window.addEventListener('storage',e=>{if(e.key===key&&document.body.classList.contains('authenticated')&&!$('modal').open){try{db=load();render();}catch(err){console.error(err);}}});
+})();
 </script></body></html>
