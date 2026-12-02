@@ -12,7 +12,14 @@ const app = initializeApp({
   appId: '1:601606344381:web:18e672640ba0dd56ccf1d4',
   authDomain: 'mec-cantele.firebaseapp.com'
 }, 'mec-cantele');
-const auth = initializeAuth(app, { persistence: browserSessionPersistence });
+let auth;
+try {
+  auth = initializeAuth(app, { persistence: browserSessionPersistence });
+} catch (e) {
+  console.log('FIREBASE INIT AUTH ERROR:', e.code, e.message);
+  $('loginError').textContent = 'Erro ao iniciar autenticação: ' + (e.code || e.message);
+  auth = null;
+}
 const store = getFirestore(app);
 const registros = collection(store, 'registros');
 const modal = $('modal');
@@ -209,9 +216,10 @@ const atualizarBotaoLogin = () => {
 $('loginUser').oninput = atualizarBotaoLogin;
 $('loginPass').oninput = atualizarBotaoLogin;
 atualizarBotaoLogin();
-$('logoutBtn').onclick = () => signOut(auth);
+$('logoutBtn').onclick = () => auth ? signOut(auth) : null;
 let loginNotice = '';
-onAuthStateChanged(auth, async user => {
+if (auth) {
+  onAuthStateChanged(auth, async user => {
   clearWorkshop();
   form.reset();
   $('loginPass').type = 'password';
@@ -250,4 +258,7 @@ onAuthStateChanged(auth, async user => {
   } catch {
     await rejectSession('Não foi possível validar a sessão. Tente novamente.');
   }
-});
+  });
+} else {
+  $('loginError').textContent = 'Firebase Auth não pôde ser inicializado. Verifique os domínios autorizados no Console do Firebase.';
+}
