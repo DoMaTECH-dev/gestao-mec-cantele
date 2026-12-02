@@ -192,8 +192,9 @@ form.onsubmit = async event => {
   try {
     await signInWithEmailAndPassword(auth, username === 'admin' ? 'cantelegestao@gmail.com' : username, $('loginPass').value);
   } catch (error) {
+    console.log('LOGIN ERROR:', error.code, error.message);
     $('loginError').textContent = error.code === 'auth/network-request-failed'
-      ? 'Sem conexão. Confira a internet e tente novamente.' : 'Não foi possível entrar. Confira o usuário e a senha.';
+      ? 'Sem conexão. Confira a internet e tente novamente.' : 'Erro: ' + (error.code || 'Não foi possível entrar. Confira o usuário e a senha.');
     $('entrar').disabled = false;
   }
 };
