@@ -116,11 +116,30 @@ function saveError(error) {
   return 'Não foi possível confirmar a gravação no Firebase. Confira sua conexão e tente novamente.';
 }
 
+function aplicarLocal(changes) {
+  for (const change of changes) {
+    if (change.grupo === 'config') {
+      if (change.dados) Object.assign(db.config, change.dados);
+      continue;
+    }
+    const lista = db[change.grupo];
+    if (!Array.isArray(lista)) continue;
+    const indice = lista.findIndex(item => item.id === change.id);
+    if (change.dados) {
+      if (indice >= 0) lista[indice] = change.dados;
+      else lista.push(change.dados);
+    } else if (indice >= 0) {
+      lista.splice(indice, 1);
+    }
+  }
+}
+
 window.gravar = async function(changes, destination = page) {
   if (busy) return false;
   lock(true);
   try {
     await commit(changes);
+    aplicarLocal(changes);
   } catch (error) {
     alert(saveError(error));
     return false;
@@ -186,7 +205,7 @@ function clearWorkshop() {
   modal.replaceChildren();
   $('main').replaceChildren();
   $('nav').replaceChildren();
-  page = 'agenda';
+  page = 'orcamentos';
   selected = null;
   document.body.classList.remove('authenticated');
 }
@@ -199,9 +218,15 @@ form.onsubmit = async event => {
   try {
     await signInWithEmailAndPassword(auth, username === 'admin' ? 'cantelegestao@gmail.com' : username, $('loginPass').value);
   } catch (error) {
-    console.log('LOGIN ERROR:', error.code, error.message);
-    $('loginError').textContent = error.code === 'auth/network-request-failed'
-      ? 'Sem conexão. Confira a internet e tente novamente.' : 'Erro: ' + (error.code || 'Não foi possível entrar. Confira o usuário e a senha.');
+    console.error('LOGIN ERROR:', error.code, error.message);
+    const mensagens = {
+      'auth/invalid-credential': 'Usuário ou senha incorretos.',
+      'auth/wrong-password': 'Usuário ou senha incorretos.',
+      'auth/user-not-found': 'Usuário ou senha incorretos.',
+      'auth/too-many-requests': 'Muitas tentativas. Aguarde alguns minutos e tente novamente.',
+      'auth/network-request-failed': 'Sem conexão. Confira a internet e tente novamente.'
+    };
+    $('loginError').textContent = mensagens[error.code] || 'Não foi possível entrar. Tente novamente.';
     $('entrar').disabled = false;
   }
 };
@@ -210,12 +235,6 @@ $('togglePass').onclick = () => {
   input.type = input.type === 'password' ? 'text' : 'password';
   $('togglePass').textContent = input.type === 'password' ? 'Mostrar' : 'Ocultar';
 };
-const atualizarBotaoLogin = () => {
-  $('entrar').disabled = !$('loginUser').value.trim() || !$('loginPass').value.trim();
-};
-$('loginUser').oninput = atualizarBotaoLogin;
-$('loginPass').oninput = atualizarBotaoLogin;
-atualizarBotaoLogin();
 $('logoutBtn').onclick = () => auth ? signOut(auth) : null;
 let loginNotice = '';
 if (auth) {
@@ -262,3 +281,6 @@ if (auth) {
 } else {
   $('loginError').textContent = 'Firebase Auth não pôde ser inicializado. Verifique os domínios autorizados no Console do Firebase.';
 }
+
+window.__nuvemPronto = true;
+if (auth) $('entrar').disabled = false;
