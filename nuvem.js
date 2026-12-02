@@ -202,6 +202,12 @@ $('togglePass').onclick = () => {
   input.type = input.type === 'password' ? 'text' : 'password';
   $('togglePass').textContent = input.type === 'password' ? 'Mostrar' : 'Ocultar';
 };
+const atualizarBotaoLogin = () => {
+  $('entrar').disabled = !$('loginUser').value.trim() || !$('loginPass').value.trim();
+};
+$('loginUser').oninput = atualizarBotaoLogin;
+$('loginPass').oninput = atualizarBotaoLogin;
+atualizarBotaoLogin();
 $('logoutBtn').onclick = () => signOut(auth);
 let loginNotice = '';
 onAuthStateChanged(auth, async user => {
