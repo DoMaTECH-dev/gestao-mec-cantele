@@ -229,26 +229,24 @@ html.intro-open,html.intro-open body{overflow:hidden!important}
 .introBg{position:absolute;inset:0;background:radial-gradient(ellipse 72% 62% at 50% 44%,#17344f 0%,#0b1725 42%,#04070b 100%)}
 .introBg:before{content:"";position:absolute;inset:-2px;background-image:linear-gradient(#cfe4ff0d 1px,transparent 1px),linear-gradient(90deg,#cfe4ff0d 1px,transparent 1px);background-size:54px 54px;-webkit-mask-image:radial-gradient(ellipse 58% 52% at 50% 48%,#000 8%,transparent 76%);mask-image:radial-gradient(ellipse 58% 52% at 50% 48%,#000 8%,transparent 76%);opacity:.6}
 .introBg:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,transparent 22%,#02050aa8 78%,#010306 100%)}
-.introStage{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:clamp(16px,3.2vh,30px);padding:24px;text-align:center;animation:introStageIn 1s cubic-bezier(.16,.8,.24,1) both}
+.introStage{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:clamp(16px,3.2vh,30px);padding:24px;text-align:center;animation:introStageIn .7s cubic-bezier(.16,.8,.24,1) both}
 #intro.out .introStage{animation:introStageOut .62s cubic-bezier(.4,0,.7,1) forwards}
 .introCluster{position:relative;width:clamp(240px,34vw,330px);aspect-ratio:1/1;display:grid;place-items:center}
-.introHalo{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,#2c6ea34d 0%,#1b436626 45%,transparent 70%);filter:blur(6px);opacity:0;animation:introHaloIn 1.8s .2s ease forwards}
+.introHalo{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,#2c6ea34d 0%,#1b436626 45%,transparent 70%);filter:blur(6px);opacity:0;animation:introHaloIn 1s .05s ease forwards}
 .introGear{position:absolute;color:#4f7699;opacity:0}
-.introGear.back{inset:0;--o:.42;animation:introFadeIn 1.1s .15s ease forwards}
+.introGear.back{inset:0;--o:.42;animation:introFadeIn .8s .05s ease forwards}
 .introGear.back svg{width:100%;height:100%;animation:introSpin 26s linear infinite}
 .introGear svg{display:block;filter:drop-shadow(0 0 12px currentColor)}
 .introWrench{position:absolute;width:82%;height:82%;color:#cfdae6;opacity:0;filter:drop-shadow(0 14px 28px #000b)}
-.introWrench.left{animation:introWrenchL .95s .35s cubic-bezier(.16,.8,.24,1) forwards}
-.introWrench.right{animation:introWrenchR .95s .35s cubic-bezier(.16,.8,.24,1) forwards}
+.introWrench.left{animation:introWrenchL .75s .15s cubic-bezier(.16,.8,.24,1) forwards}
+.introWrench.right{animation:introWrenchR .75s .15s cubic-bezier(.16,.8,.24,1) forwards}
 .introWordmark{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:2px}
-.introMec{font-size:clamp(10px,1.5vw,14px);letter-spacing:.72em;text-indent:.72em;color:#ff9d67;font-weight:800;opacity:0;transform:translateY(8px);animation:introUp .7s 1.25s ease forwards}
-.introCantele{font-size:clamp(38px,7.6vw,78px);font-weight:900;letter-spacing:.12em;text-indent:.12em;line-height:.94;background:linear-gradient(180deg,#fff 0%,#e2edf8 48%,#93b3d1 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 32px #67a6e03d);opacity:0;transform:translateY(16px) scale(.965);animation:introWord 1.4s 1.15s cubic-bezier(.16,.84,.24,1) forwards}
-.introTag{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,18px);color:#a7bdd6;font-size:clamp(9px,1.3vw,12px);letter-spacing:.44em;text-indent:.44em;font-weight:700;opacity:0;animation:introUp .7s 1.95s ease forwards}
+.introMec{font-size:clamp(10px,1.5vw,14px);letter-spacing:.72em;text-indent:.72em;color:#ff9d67;font-weight:800;opacity:0;transform:translateY(8px);animation:introUp .45s .5s ease forwards}
+.introCantele{font-size:clamp(38px,7.6vw,78px);font-weight:900;letter-spacing:.12em;text-indent:.12em;line-height:.94;background:linear-gradient(180deg,#fff 0%,#e2edf8 48%,#93b3d1 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 32px #67a6e03d);opacity:0;transform:translateY(16px) scale(.965);animation:introWord .8s .45s cubic-bezier(.16,.84,.24,1) forwards}
+.introTag{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,18px);color:#a7bdd6;font-size:clamp(9px,1.3vw,12px);letter-spacing:.44em;text-indent:.44em;font-weight:700;opacity:0;animation:introUp .45s .95s ease forwards}
 .introTag i{display:block;width:clamp(24px,5vw,60px);height:1px;background:linear-gradient(90deg,transparent,#ef8a52)}
 .introTag i:last-child{background:linear-gradient(90deg,#ef8a52,transparent)}
-.introSkip{position:absolute;right:clamp(14px,3vw,36px);bottom:clamp(18px,4vh,40px);z-index:5;background:#ffffff12;border:1px solid #ffffff30;color:#dbe8f5;padding:11px 20px;border-radius:999px;font:inherit;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(8px);opacity:0;--o:1;animation:introFadeIn .6s 1s ease forwards}
-.introSkip:hover,.introSkip:focus-visible{background:#ffffff22;border-color:#ffffff55;outline:none}
-.introProgress{position:absolute;left:0;bottom:0;z-index:5;width:100%;height:2px;background:linear-gradient(90deg,#ef7a3d,#ffc391);transform:scaleX(0);transform-origin:left;animation:introProgress var(--intro-duration,5s) linear forwards}
+.introProgress{position:absolute;left:0;bottom:0;z-index:5;width:100%;height:2px;background:linear-gradient(90deg,#ef7a3d,#ffc391);transform:scaleX(0);transform-origin:left;animation:introProgress var(--intro-duration,2s) linear forwards}
 .introSparks{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
 .introSparks i{position:absolute;left:var(--x);bottom:-12px;width:3px;height:3px;border-radius:50%;background:#ffb27d;box-shadow:0 0 10px #ff8f4a;opacity:0;animation:introSpark var(--d,4s) linear var(--delay,0s) infinite}
 @keyframes introFadeOut{to{opacity:0}}
@@ -263,9 +261,9 @@ html.intro-open,html.intro-open body{overflow:hidden!important}
 @keyframes introWord{0%{opacity:0;transform:translateY(16px) scale(.97)}55%{opacity:1;transform:translateY(0) scale(1.005)}75%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes introProgress{to{transform:scaleX(1)}}
 @keyframes introSpark{0%{opacity:0;transform:translateY(0) scale(.6)}10%{opacity:.85}75%{opacity:.5}100%{opacity:0;transform:translateY(-82vh) scale(1.15)}}
-@media(max-width:650px){.introCluster{width:min(76vw,300px)}.introStage{gap:18px}.introSkip{bottom:16px;right:16px;padding:10px 16px;font-size:10px}.introTag{letter-spacing:.32em;text-indent:.32em}}
+@media(max-width:650px){.introCluster{width:min(76vw,300px)}.introStage{gap:18px}.introTag{letter-spacing:.32em;text-indent:.32em}}
 @media(max-height:520px){.introCluster{width:min(52vh,240px)}.introStage{gap:10px}.introCantele{font-size:clamp(30px,8vh,48px)}}
-@media(prefers-reduced-motion:reduce){#intro .introGear svg{animation:none!important}#intro .introSparks,#intro .introProgress{display:none}#intro .introStage,#intro .introHalo,#intro .introGear,#intro .introWrench,#intro .introMec,#intro .introCantele,#intro .introTag,#intro .introSkip{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}#intro .introHalo{opacity:.62!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){#intro .introGear svg{animation:none!important}#intro .introSparks,#intro .introProgress{display:none}#intro .introStage,#intro .introHalo,#intro .introGear,#intro .introWrench,#intro .introMec,#intro .introCantele,#intro .introTag{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}#intro .introHalo{opacity:.62!important;animation:none!important}}
 </style></head><body><section id="loginScreen"><div class="loginBg" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
 <defs>
@@ -298,7 +296,6 @@ html.intro-open,html.intro-open body{overflow:hidden!important}
   <div class="introWordmark"><span class="introMec">MEC</span><span class="introCantele">CANTELE</span></div>
   <div class="introTag"><i></i><span>GESTÃO DE OFICINA</span><i></i></div>
 </div>
-<button type="button" class="introSkip" id="introSkip">Pular introdução</button>
 <div class="introProgress" aria-hidden="true"></div>
 </section><div class="appBg" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
@@ -668,9 +665,8 @@ gravar(alteracoes)};}
 (function(){
   const intro = document.getElementById('intro');
   if(!intro) return;
-  const skip = document.getElementById('introSkip');
-  const reduce = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : {matches:false};
   const CHAVE = 'mec-cantele-intro-v1';
+  const DURACAO = 2000;
   let timerFechar, timerLimpar, ativo = false;
 
   function encerrar(){
@@ -682,7 +678,6 @@ gravar(alteracoes)};}
       intro.classList.remove('show','out');
       intro.setAttribute('aria-hidden','true');
       document.documentElement.classList.remove('intro-open');
-      skip.blur();
     }, 640);
   }
 
@@ -696,24 +691,18 @@ gravar(alteracoes)};}
     clearTimeout(timerLimpar);
     intro.classList.remove('show','out');
     void intro.offsetWidth;
-    intro.style.setProperty('--intro-duration', (reduce.matches ? 1.8 : 5.0) + 's');
     intro.classList.add('show');
     intro.setAttribute('aria-hidden','false');
     document.documentElement.classList.add('intro-open');
     ativo = true;
-    timerFechar = setTimeout(encerrar, reduce.matches ? 1800 : 5000);
-    setTimeout(function(){ if(ativo) skip.focus({preventScroll:true}); }, 80);
+    timerFechar = setTimeout(encerrar, DURACAO);
   }
 
-  skip.addEventListener('click', encerrar);
   intro.addEventListener('click', function(e){
     if(e.target === intro || e.target.classList.contains('introBg')) encerrar();
   });
   document.addEventListener('keydown', function(e){
     if(ativo && e.key === 'Escape'){ e.preventDefault(); encerrar(); }
-  });
-  if(reduce.addEventListener) reduce.addEventListener('change', function(){
-    intro.style.setProperty('--intro-duration', (reduce.matches ? 1.8 : 5.0) + 's');
   });
 
   window.mostrarIntro = mostrar;
