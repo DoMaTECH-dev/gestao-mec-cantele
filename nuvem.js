@@ -204,8 +204,8 @@ function clearWorkshop() {
   if (modal.open) modal.close();
   modal.replaceChildren();
   $('main').replaceChildren();
-  $('nav').replaceChildren();
-  page = 'orcamentos';
+  $('nav')?.replaceChildren();
+  page = 'inicio';
   selected = null;
   document.body.classList.remove('authenticated');
 }
@@ -270,6 +270,7 @@ if (auth) {
       latest = snapshot;
       showLatest();
       document.body.classList.add('authenticated');
+      window.mostrarIntro?.();
     }, error => {
       console.error('Firestore: falha ao carregar registros', error.code, error);
       return rejectSession(error.code === 'permission-denied' ? 'A conta não tem permissão para acessar os dados da oficina.' : 'Não foi possível abrir os dados da oficina. Confira a conexão e entre novamente.');
