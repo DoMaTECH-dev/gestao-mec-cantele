@@ -210,14 +210,17 @@ function clearWorkshop() {
   document.body.classList.remove('authenticated');
 }
 
+let loginManual = false;
 form.onsubmit = async event => {
   event.preventDefault();
   const username = $('loginUser').value.trim().toLowerCase();
   $('entrar').disabled = true;
   $('loginError').textContent = 'Entrando…';
+  loginManual = true;
   try {
     await signInWithEmailAndPassword(auth, username === 'admin' ? 'cantelegestao@gmail.com' : username, $('loginPass').value);
   } catch (error) {
+    loginManual = false;
     console.error('LOGIN ERROR:', error.code, error.message);
     const mensagens = {
       'auth/invalid-credential': 'Usuário ou senha incorretos.',
@@ -246,7 +249,10 @@ if (auth) {
   $('entrar').disabled = !!user;
   $('loginError').textContent = user ? 'Carregando os dados da oficina…' : loginNotice;
   loginNotice = '';
-  if (!user) return;
+  if (!user) {
+    loginManual = false;
+    return;
+  }
   async function rejectSession(message) {
     if (auth.currentUser?.uid !== user.uid) return;
     loginNotice = message;
@@ -270,7 +276,8 @@ if (auth) {
       latest = snapshot;
       showLatest();
       document.body.classList.add('authenticated');
-      window.mostrarIntro?.();
+      window.mostrarIntro?.({ forcar: loginManual });
+      loginManual = false;
     }, error => {
       console.error('Firestore: falha ao carregar registros', error.code, error);
       return rejectSession(error.code === 'permission-denied' ? 'A conta não tem permissão para acessar os dados da oficina.' : 'Não foi possível abrir os dados da oficina. Confira a conexão e entre novamente.');
