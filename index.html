@@ -159,8 +159,7 @@ body.authenticated main{max-width:1180px;margin:0 auto;padding:30px clamp(16px,3
 .home{min-height:calc(100vh - 235px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;padding:8px 0 24px}
 .homeIntro{text-align:center;max-width:720px}
 .homeKicker{display:inline-block;color:#8fd3ae;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
-.homeIntro h2{font-size:clamp(27px,4vw,44px);line-height:1.1;margin:0 0 12px;letter-spacing:-1px}
-.homeIntro p{color:#b7c4d6;font-size:clamp(14px,1.6vw,17px);line-height:1.6;margin:0}
+.homeIntro h2{font-size:clamp(27px,4vw,44px);line-height:1.1;margin:0;letter-spacing:-1px}
 .homeActions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:100%;max-width:1000px}
 .homeCard{position:relative;overflow:hidden;isolation:isolate;border:0;border-radius:22px;padding:28px 26px 24px;text-align:left;color:#fff;background:linear-gradient(145deg,#35745a 0%,#1e523b 48%,#0f3627 100%);box-shadow:0 18px 44px #00000052,inset 0 1px #ffffff4d;min-height:218px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;transition:transform .18s ease,box-shadow .18s ease;cursor:pointer}
 .homeCard:before{content:"";position:absolute;z-index:-1;width:190px;height:190px;right:-70px;top:-80px;border-radius:50%;background:radial-gradient(circle,#ffffff38,#ffffff00 68%)}
@@ -207,7 +206,7 @@ body.authenticated main{max-width:1180px;margin:0 auto;padding:30px clamp(16px,3
 .budgetTotals .total{grid-column:1/-1;margin:0;padding-top:10px;border-top:1px solid #34435a;text-align:left;font-size:22px}
 @media(max-width:650px){.hoursDays{grid-template-columns:1fr}.hoursSummaryCards{grid-template-columns:1fr 1fr}.hoursSummaryCards .metric:last-child{grid-column:1/-1}.itemsGroup .line{grid-template-columns:1fr 1fr}.itemsGroup .line label:first-child{grid-column:1/-1}.budgetTotals{grid-template-columns:1fr}}
 @media(max-width:900px){.home{min-height:auto;padding:16px 0 30px}.homeActions{grid-template-columns:1fr;max-width:620px;gap:13px}.homeCard{min-height:0;flex-direction:row;align-items:center;gap:16px;padding:20px 20px 18px;border-radius:18px}.homeCard .homeIcon{margin:0;width:54px;height:54px;flex:0 0 auto;border-radius:16px}.homeCard .homeText{flex:1;min-width:0}.homeCard strong{font-size:21px;margin-bottom:4px}.homeCard .homeGo{margin:0;flex:0 0 auto;font-size:0;gap:0}.homeCard .homeGo span{font-size:24px}.homeSummary{max-width:620px}}
-@media(max-width:650px){body.authenticated main{padding:16px 12px 28px}.home{gap:22px;padding-top:4px}.homeIntro h2{font-size:26px}.homeIntro p{font-size:14px}.homeCard{padding:17px 16px}.homeCard .homeIcon{width:48px;height:48px;border-radius:14px}.homeCard .homeIcon svg{width:26px;height:26px}.homeCard strong{font-size:19px}.homeCard small{font-size:12.5px}.homeSummary{grid-template-columns:1fr 1fr;gap:9px}.homeStat{padding:12px}.homeStat b{font-size:19px}.homeStat:last-child{grid-column:1/-1}.pageBar{margin-bottom:10px}}
+@media(max-width:650px){body.authenticated main{padding:16px 12px 28px}.home{gap:22px;padding-top:4px}.homeIntro h2{font-size:26px}.homeCard{padding:17px 16px}.homeCard .homeIcon{width:48px;height:48px;border-radius:14px}.homeCard .homeIcon svg{width:26px;height:26px}.homeCard strong{font-size:19px}.homeCard small{font-size:12.5px}.homeSummary{grid-template-columns:1fr 1fr;gap:9px}.homeStat{padding:12px}.homeStat b{font-size:19px}.homeStat:last-child{grid-column:1/-1}.pageBar{margin-bottom:10px}}
 @media(max-width:380px){header{gap:8px}#inicioBtn{display:none}header img{width:46px!important;height:36px!important}}
 /* Verde fica no painel inicial e no login; botões internos em cinza */
 .primary{background:linear-gradient(180deg,#e3e9f1,#cbd6e3)!important;border-color:#d7e0ea!important;color:#172334!important;font-weight:700}
@@ -358,7 +357,6 @@ function home(){
     <div class="homeIntro">
       <span class="homeKicker">Mec Cantele • Painel da oficina</span>
       <h2>O que você quer fazer?</h2>
-      <p>Escolha uma área para começar. Tudo o que você cadastrar fica salvo na nuvem e disponível no computador e no celular.</p>
     </div>
     <div class="homeActions">
       <button class="homeCard" onclick="nav('orcamentos')">
