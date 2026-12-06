@@ -33,8 +33,8 @@ let busy = false;
 function status() {
   const online = connected && navigator.onLine;
   $('syncStatus').dataset.state = online && !busy ? 'ok' : 'wait';
-  $('syncStatus').textContent = busy ? 'Salvando no Firebase…' : online
-    ? 'Sincronizado com o Firebase' : 'Sem conexão com o Firebase • aguardando para sincronizar';
+  $('syncStatus').textContent = busy ? 'Salvando…' : online
+    ? '' : 'Sem conexão • aguardando para sincronizar';
 }
 
 // Uma edição aberta conserva a versão que o administrador viu ao começar a digitar.
