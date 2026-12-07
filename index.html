@@ -148,10 +148,10 @@ body.authenticated>.layout,body.authenticated>footer{position:relative;z-index:1
 .toolbar.compact{margin-bottom:0;flex-wrap:nowrap}
 .toolbar.compact button{flex:0 0 auto}
 .hoursHint{color:#aab7c9;font-size:13px;margin:10px 0 0;line-height:1.7}
-#horarios .cards{grid-template-columns:repeat(3,1fr)}
+#horarios .cards{grid-template-columns:repeat(4,1fr)}
 #syncStatus{position:relative;z-index:1}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:repeat(2,1fr)}#horarios .cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){.cards{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:1fr}#horarios .cards .metric:nth-child(3){grid-column:1/-1}.employeeHead{align-items:flex-start}.toolbar.compact{width:100%}.toolbar.compact button{flex:1;min-height:38px}dialog{width:calc(100vw - 20px);max-width:calc(100vw - 20px);padding:14px}main{padding:14px}header{padding:10px}}
+@media(max-width:650px){.cards{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:1fr}.employeeHead{align-items:flex-start}.toolbar.compact{width:100%}.toolbar.compact button{flex:1;min-height:38px}dialog{width:calc(100vw - 20px);max-width:calc(100vw - 20px);padding:14px}main{padding:14px}header{padding:10px}}
 </style><style>
 /* Painel inicial: três botões grandes, sem menu lateral */
 body.authenticated .layout{display:block;min-height:calc(100vh - 150px)}
@@ -190,7 +190,9 @@ body.authenticated main{max-width:1180px;margin:0 auto;padding:30px clamp(16px,3
 .hoursDay{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid #2f3d50;border-radius:8px;background:#182337;font-size:13px}
 .hoursDay span{color:#aab8ca}
 .hoursDay b{color:#fff;white-space:nowrap}
-.hoursSummaryCards{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 16px}
+.hoursDay b small{color:#9fb0c7;font-weight:600;margin-left:5px;font-size:11.5px}
+.hoursSummaryCards{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 16px}
+.employeeFields{grid-template-columns:repeat(2,minmax(0,1fr))}
 .itemsGroup{margin-top:14px;padding:14px;border:1px solid #2f3d50;border-radius:12px;background:#182337}
 .itemsTitle{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:#cfe0d8}
 .itemsTitle:before{content:"";width:4px;height:16px;border-radius:3px;background:#3f9572}
@@ -204,7 +206,7 @@ body.authenticated main{max-width:1180px;margin:0 auto;padding:30px clamp(16px,3
 .budgetPart small{display:block;color:#9fb0c7;font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
 .budgetPart b{display:block;color:#f3f7fc;font-size:18px;margin-top:4px}
 .budgetTotals .total{grid-column:1/-1;margin:0;padding-top:10px;border-top:1px solid #34435a;text-align:left;font-size:22px}
-@media(max-width:650px){.hoursDays{grid-template-columns:1fr}.hoursSummaryCards{grid-template-columns:1fr 1fr}.hoursSummaryCards .metric:last-child{grid-column:1/-1}.itemsGroup .line{grid-template-columns:1fr 1fr}.itemsGroup .line label:first-child{grid-column:1/-1}.budgetTotals{grid-template-columns:1fr}}
+@media(max-width:650px){.hoursDays{grid-template-columns:1fr}.hoursSummaryCards{grid-template-columns:1fr 1fr}.employeeFields{grid-template-columns:1fr}.itemsGroup .line{grid-template-columns:1fr 1fr}.itemsGroup .line label:first-child{grid-column:1/-1}.budgetTotals{grid-template-columns:1fr}}
 @media(max-width:900px){.home{min-height:auto;padding:16px 0 30px}.homeActions{grid-template-columns:1fr;max-width:620px;gap:13px}.homeCard{min-height:0;flex-direction:row;align-items:center;gap:16px;padding:20px 20px 18px;border-radius:18px}.homeCard .homeIcon{margin:0;width:54px;height:54px;flex:0 0 auto;border-radius:16px}.homeCard .homeText{flex:1;min-width:0}.homeCard strong{font-size:21px;margin-bottom:4px}.homeCard .homeGo{margin:0;flex:0 0 auto;font-size:0;gap:0}.homeCard .homeGo span{font-size:24px}.homeSummary{max-width:620px}}
 @media(max-width:650px){body.authenticated main{padding:16px 12px 28px}.home{gap:22px;padding-top:4px}.homeIntro h2{font-size:26px}.homeCard{padding:17px 16px}.homeCard .homeIcon{width:48px;height:48px;border-radius:14px}.homeCard .homeIcon svg{width:26px;height:26px}.homeCard strong{font-size:19px}.homeCard small{font-size:12.5px}.homeSummary{grid-template-columns:1fr 1fr;gap:9px}.homeStat{padding:12px}.homeStat b{font-size:19px}.homeStat:last-child{grid-column:1/-1}.pageBar{margin-bottom:10px}}
 @media(max-width:380px){header{gap:8px}#inicioBtn{display:none}header img{width:46px!important;height:36px!important}}
@@ -340,7 +342,7 @@ function oficinaVazia(){return {...Object.fromEntries(grupos.map(g=>[g,[]])),con
 function registro(grupo,dados){return {grupo,id:dados.id,dados}}
 let db=oficinaVazia();
 document.querySelectorAll('img[data-cantele]').forEach(img=>img.src=document.querySelector('link[rel="icon"]').href);
-const menus=[['inicio','?','Início'],['orcamentos','?','Orçamentos'],['clientes','?','Clientes'],['horas','?','Serviços']];let page='inicio';const schemas={funcionarios:[['nome','Nome'],['cargo','Cargo'],['tel','Telefone'],['horas','Horas diárias','number']],clientes:[['nome','Nome / Razão social'],['doc','CNPJ / CPF'],['tel','Telefone'],['email','E-mail'],['endereco','Endereço']],caminhoes:[['modelo','Modelo'],['categoria','Categoria',['Caminhão','Carreta','Camionete / utilitário','Máquina pesada','Máquina agrícola','Automóvel','Outro equipamento']],['marca','Marca'],['cliente','Cliente','clientes'],['placa','Placa (se houver)'],['chassi','Chassi'],['serie','Número de série'],['km','Quilometragem (km)','number'],['horimetro','Horímetro (h)','number']],ordens:[['cliente','Cliente'],['veiculo','Veículo / Máquina'],['descricao','Serviço'],['status','Situação',['Em execução','Aguardando peças','Finalizado']],['valor','Valor','number'],['data','Data','date']],estoque:[['nome','Peça'],['codigo','Código'],['quantidade','Quantidade','number'],['valor','Valor unitário','number'],['fornecedor','Fornecedor']],financeiro:[['descricao','Descrição'],['tipo','Tipo',['Entrada','Saída']],['valor','Valor','number'],['data','Data','date'],['status','Situação',['Pago','Pendente']]]};function nav(p){page=p;render();window.scrollTo(0,0)}function render(){$('brand').textContent=db.config.nome;if($('nav'))$('nav').innerHTML=menus.map(([k,i,n])=>`<button class="${page===k?'active':''}" onclick="nav('${k}')">${menuIcon(k)} <span>${n}</span></button>`).join('');if(page==='inicio')return home();if(page==='agenda')return agenda();if(page==='dashboard')return dashboard();if(page==='config')return config();if(page==='relatorios')return reports();if(page==='orcamentos')return budgets();if(page==='horas')return horas();let s=schemas[page];$('main').innerHTML=`<div class="pageBar"><button class="secondary homeBack" onclick="nav('inicio')">← Início</button><span class="pageContext">Cadastro</span></div><h2>${menus.find(x=>x[0]===page)[2]}</h2>${page==='clientes'?'<p class="pageSub">O CNPJ/CPF cadastrado aqui aparece automaticamente na cotação em PDF.</p>':''}<div class="toolbar"><button class="primary" onclick="edit()">+ Novo cadastro</button><input placeholder="Pesquisar..." oninput="rows(this.value)"></div><div class="tablewrap"><table><thead><tr>${s.map(x=>`<th>${x[1]}</th>`).join('')}<th>Ações</th></tr></thead><tbody id="rows"></tbody></table></div>`;rows('')}
+const menus=[['inicio','?','Início'],['orcamentos','?','Orçamentos'],['clientes','?','Clientes'],['horas','?','Serviços']];let page='inicio';const schemas={funcionarios:[['nome','Nome'],['cargo','Cargo'],['tel','Telefone'],['valorHora','Valor da hora (R$)','number'],['horas','Horas diárias','number']],clientes:[['nome','Nome / Razão social'],['doc','CNPJ / CPF'],['tel','Telefone'],['email','E-mail'],['endereco','Endereço']],caminhoes:[['modelo','Modelo'],['categoria','Categoria',['Caminhão','Carreta','Camionete / utilitário','Máquina pesada','Máquina agrícola','Automóvel','Outro equipamento']],['marca','Marca'],['cliente','Cliente','clientes'],['placa','Placa (se houver)'],['chassi','Chassi'],['serie','Número de série'],['km','Quilometragem (km)','number'],['horimetro','Horímetro (h)','number']],ordens:[['cliente','Cliente'],['veiculo','Veículo / Máquina'],['descricao','Serviço'],['status','Situação',['Em execução','Aguardando peças','Finalizado']],['valor','Valor','number'],['data','Data','date']],estoque:[['nome','Peça'],['codigo','Código'],['quantidade','Quantidade','number'],['valor','Valor unitário','number'],['fornecedor','Fornecedor']],financeiro:[['descricao','Descrição'],['tipo','Tipo',['Entrada','Saída']],['valor','Valor','number'],['data','Data','date'],['status','Situação',['Pago','Pendente']]]};function nav(p){page=p;render();window.scrollTo(0,0)}function render(){$('brand').textContent=db.config.nome;if($('nav'))$('nav').innerHTML=menus.map(([k,i,n])=>`<button class="${page===k?'active':''}" onclick="nav('${k}')">${menuIcon(k)} <span>${n}</span></button>`).join('');if(page==='inicio')return home();if(page==='agenda')return agenda();if(page==='dashboard')return dashboard();if(page==='config')return config();if(page==='relatorios')return reports();if(page==='orcamentos')return budgets();if(page==='horas')return horas();let s=schemas[page];$('main').innerHTML=`<div class="pageBar"><button class="secondary homeBack" onclick="nav('inicio')">← Início</button><span class="pageContext">Cadastro</span></div><h2>${menus.find(x=>x[0]===page)[2]}</h2>${page==='clientes'?'<p class="pageSub">O CNPJ/CPF cadastrado aqui aparece automaticamente na cotação em PDF.</p>':''}<div class="toolbar"><button class="primary" onclick="edit()">+ Novo cadastro</button><input placeholder="Pesquisar..." oninput="rows(this.value)"></div><div class="tablewrap"><table><thead><tr>${s.map(x=>`<th>${x[1]}</th>`).join('')}<th>Ações</th></tr></thead><tbody id="rows"></tbody></table></div>`;rows('')}
 function rows(q){$('rows').innerHTML=db[page].filter(r=>JSON.stringify(r).toLowerCase().includes(q.toLowerCase())).map(r=>`<tr>${schemas[page].map(([k])=>`<td>${k==='status'?statusTag(r[k]):esc(r[k])}</td>`).join('')}<td><button class="secondary" onclick="edit('${r.id}')">Editar</button> ${page==='ordens'?`<button class="secondary" onclick="finalService('${r.id}')">Materiais utilizados / PDF</button>`:''} <button class="secondary" onclick="del('${r.id}')">Excluir</button></td></tr>`).join('')||'<tr><td colspan="8">Nenhum registro encontrado.</td></tr>'}function field([k,n,t],r){let v=r[k]??(t==='date'?today():'');let opts=t==='clientes'?db.clientes.map(x=>x.nome):t;return `<label>${n}${Array.isArray(opts)?`<select name="${k}" required><option value="">Selecione</option>${opts.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`:`<input name="${k}" type="${t||'text'}" ${t==='number'?'min="0" step="any"':''} ${k==='doc'?'placeholder="00.000.000/0000-00 ou 000.000.000-00"':''} value="${esc(v)}" ${k===schemas[page][0][0]||(t==='number'&&!['km','horimetro'].includes(k))?'required':''}>`}</label>`}function edit(id){let r=db[page].find(x=>x.id===id)||{};$('modal').innerHTML=`<h2>${id?'Editar':'Novo cadastro'}</h2><form id="editform"><div class="fields">${schemas[page].map(s=>field(s,r)).join('')}</div><div class="toolbar" style="margin-top:20px"><button class="primary">Salvar</button><button type="button" class="secondary" onclick="modal.close()">Cancelar</button></div></form>`;$('modal').showModal();$('editform').onsubmit=e=>{e.preventDefault();let obj={...r,...Object.fromEntries(new FormData(e.target)),id:id||uid()};if(page==='ordens'&&obj.status==='Finalizado'&&!r.baixa){alert('Finalize pelo botão Materiais utilizados / PDF.');return};gravar([registro(page,obj)])}}
 function del(id){if(page==='funcionarios'&&db.agenda.some(j=>String(j.tech)===id)){alert('Reatribua os agendamentos antes de excluir.');return}if(confirm('Excluir este registro?')){gravar([{grupo:page,id}])}}
 function stats(){let f=db.financeiro;return [f.filter(x=>x.tipo==='Entrada'&&x.status==='Pago').reduce((a,x)=>a+ +x.valor,0),db.orcamentos.length,db.ordens.filter(x=>x.status!=='Finalizado').length,f.filter(x=>x.tipo==='Entrada'&&x.status==='Pendente').reduce((a,x)=>a+ +x.valor,0)]}function dashboard(){let v=stats();let months=Array.from({length:6},(_,i)=>{let t=new Date();t.setDate(1);t.setMonth(t.getMonth()-5+i);return [t.toLocaleDateString('pt-BR',{month:'short'}),t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')]});let bars=months.map(m=>db.financeiro.filter(x=>x.tipo==='Entrada'&&x.status==='Pago'&&x.data.startsWith(m[1])).reduce((a,x)=>a+ +x.valor,0));let services=db.ordens.slice(-5).reverse();$('main').innerHTML=`<h2>Visão geral</h2><div class="quick"><button class="primary" onclick="nav('orcamentos');budget()">+ Novo orçamento</button><button class="secondary" onclick="nav('clientes');edit()">+ Cliente</button><button class="secondary" onclick="nav('caminhoes');edit()">+ Veículo / Máquina</button><button class="secondary" onclick="nav('ordens');edit()">+ Ordem de serviço</button></div><div class="cards">${['Faturamento','Orçamentos','Em manutenção','A receber'].map((n,i)=>`<div class="metric"><small>${n}</small><b>${i===0||i===3?money(v[i]):v[i]}</b></div>`).join('')}</div><div class="dashboard-panels"><div class="panel"><h3>Faturamento mensal</h3><div class="bars">${bars.map(x=>`<div class="bar" style="height:${x/Math.max(1,...bars)*95}%" title="${money(x)}"></div>`).join('')}</div><div class="months">${months.map(x=>`<span>${x[0]}</span>`).join('')}</div></div><div class="panel"><h3>Serviços recentes</h3>${services.map(x=>`<div class="service"><b>${esc(x.veiculo)}</b><p><span class="dot" style="background:${x.status==='Finalizado'?'#36a56a':x.status==='Em execução'?'#d98b19':'#3979ce'}"></span>${esc(x.status)}</p></div>`).join('')||'Nenhum serviço cadastrado.'}</div></div>`}
@@ -368,7 +370,7 @@ function home(){
       </button>
       <button class="homeCard" onclick="nav('horas')">
         <span class="homeIcon">${menuIcon('ordens')}</span>
-        <span class="homeText"><strong>Serviços</strong><small>Equipe, horas trabalhadas do dia e do mês e serviços da oficina.</small></span>
+        <span class="homeText"><strong>Serviços</strong><small>Equipe, horas do dia e do mês e valor a pagar automaticamente.</small></span>
         <span class="homeGo">Abrir <span>→</span></span>
       </button>
     </div>
@@ -425,11 +427,16 @@ function horas() {
   const hojeChave = dateKey(new Date());
   const totalHoje = (db.funcionarios || []).reduce((s,t) => s + (Number((t.dias || {})[hojeChave]) || 0), 0);
   const totalMes = horasDoMes();
+  const mesChave = hojeChave.slice(0, 7);
+  const valorMesEquipe = (db.funcionarios || []).reduce((soma, t) => {
+    const horas = Object.keys(t.dias || {}).filter(d => d.startsWith(mesChave)).reduce((s, d) => s + (Number(t.dias[d]) || 0), 0);
+    return soma + horas * (Number(t.valorHora) || 0);
+  }, 0);
   $('main').innerHTML=`<div class="pageBar"><button class="secondary homeBack" onclick="nav('inicio')">← Início</button><span class="pageContext">Equipe e horas</span></div><h2>Serviços</h2>
     <p class="pageSub">Horas trabalhadas por dia e total do mês.</p>
     <div class="toolbar"><button class="primary" onclick="editFuncionario()">+ Novo funcionário</button></div>
-    <div class="cards hoursSummaryCards"><div class="metric"><small>Horas trabalhadas hoje (equipe)</small><b>${horasTexto(totalHoje)}</b></div><div class="metric"><small>Horas trabalhadas no mês (equipe)</small><b>${horasTexto(totalMes)}</b></div><div class="metric"><small>Funcionários</small><b>${(db.funcionarios||[]).length}</b></div></div>
-    <p class="hoursHelp"><b>Como funciona:</b> registre quantas horas o funcionário trabalhou em cada dia. O total do mês soma todos os dias e serve para fechar o pagamento.</p>
+    <div class="cards hoursSummaryCards"><div class="metric"><small>Horas trabalhadas hoje (equipe)</small><b>${horasTexto(totalHoje)}</b></div><div class="metric"><small>Horas trabalhadas no mês (equipe)</small><b>${horasTexto(totalMes)}</b></div><div class="metric"><small>Valor da equipe no mês</small><b>${money(valorMesEquipe)}</b></div><div class="metric"><small>Funcionários</small><b>${(db.funcionarios||[]).length}</b></div></div>
+    <p class="hoursHelp"><b>Como funciona:</b> registre as horas de cada dia. O total do mês multiplica as horas pelo <b>valor da hora</b> de cada funcionário e soma a equipe automaticamente.</p>
     ${form}
     <div id="horarios"></div>`;
   listarHoras();
@@ -456,16 +463,24 @@ function listarHoras() {
     const diasMes = Object.keys(dias).filter(d => d.startsWith(mesAtual)).sort().reverse();
     const totalMes = diasMes.reduce((s, d) => s + (Number(dias[d]) || 0), 0);
     const totalHoje = Number(dias[hoje]) || 0;
-    const listaDias = diasMes.map(d => `<div class="hoursDay"><span>${new Date(d + 'T12:00:00').toLocaleDateString('pt-BR')}</span><b>${horasTexto(dias[d])}</b></div>`).join('');
+    const valorHora = Math.max(0, Number(t.valorHora) || 0);
+    const valorMes = totalMes * valorHora;
+    const listaDias = diasMes.map(d => {
+      const horasDia = Number(dias[d]) || 0;
+      const valorDia = valorHora ? ` <small>${money(horasDia * valorHora)}</small>` : '';
+      return `<div class="hoursDay"><span>${new Date(d + 'T12:00:00').toLocaleDateString('pt-BR')}</span><b>${horasTexto(horasDia)}${valorDia}</b></div>`;
+    }).join('');
     return `<section class="panel" style="margin-top:14px">
       <div class="employeeHead"><h3>${esc(t.nome || '—')}${t.cargo ? ' · '+esc(t.cargo) : ''}</h3>
       <div class="toolbar compact"><button class="secondary" onclick="editFuncionario('${esc(t.id)}')">Editar</button><button class="secondary" onclick="delFuncionario('${esc(t.id)}')">Excluir</button></div></div>
       <div class="cards">
         <div class="metric"><small>Horas trabalhadas no mês</small><b>${horasTexto(totalMes)}</b></div>
         <div class="metric"><small>Horas trabalhadas no dia</small><b>${horasTexto(totalHoje)}</b></div>
-        <div class="metric"><small>Dias registrados no mês</small><b>${diasMes.length}</b></div>
+        <div class="metric"><small>Valor da hora</small><b>${valorHora ? money(valorHora) : '—'}</b></div>
+        <div class="metric"><small>Total do mês</small><b>${valorHora ? money(valorMes) : '—'}</b></div>
       </div>
-      ${diasMes.length ? `<p class="hoursHint hoursDaysTitle">Horas por dia no mês:</p><div class="hoursDays">${listaDias}</div>` : '<p class="hoursHint">Nenhuma hora registrada neste mês.</p>'}
+      ${valorHora ? '' : '<p class="hoursHint">Cadastre o valor da hora em <b>Editar</b> para calcular o total do mês.</p>'}
+      ${diasMes.length ? `<p class="hoursHint hoursDaysTitle">Horas por dia no mês (${diasMes.length} dia${diasMes.length===1?'':'s'}):</p><div class="hoursDays">${listaDias}</div>` : '<p class="hoursHint">Nenhuma hora registrada neste mês.</p>'}
     </section>`;
   }).join('');
   $('horarios').innerHTML = tecnicos.length ? blocos : `<section class="panel"><h3>Nenhum funcionário cadastrado</h3><p>Cadastre a equipe para registrar as horas trabalhadas.</p></section>`;
@@ -473,12 +488,13 @@ function listarHoras() {
 
 function editFuncionario(id) {
   const r = db.funcionarios.find(x => x.id === id) || {};
-  $('modal').innerHTML=`<h2>${id ? 'Funcionário' : 'Novo funcionário'}</h2><form id="funcionarioForm"><div class="fields"><label>Nome<input name="nome" required maxlength="140" value="${esc(r.nome)}"></label><label>Função<input name="cargo" maxlength="120" value="${esc(r.cargo)}"></label><label>Telefone<input name="tel" maxlength="40" value="${esc(r.tel)}"></label></div><div class="toolbar" style="margin-top:20px"><button class="primary">Salvar</button><button type="button" class="secondary" onclick="modal.close()">Cancelar</button></div></form>`;
+  $('modal').innerHTML=`<h2>${id ? 'Funcionário' : 'Novo funcionário'}</h2><form id="funcionarioForm"><div class="fields"><label>Nome<input name="nome" required maxlength="140" value="${esc(r.nome)}"></label><label>Função<input name="cargo" maxlength="120" value="${esc(r.cargo)}"></label><label>Telefone<input name="tel" maxlength="40" value="${esc(r.tel)}"></label></div><div class="fields employeeFields" style="margin-top:12px"><label>Valor da hora (R$)<input name="valorHora" type="number" min="0" step=".01" value="${r.valorHora??''}" placeholder="Ex.: 45,00"></label><p class="hoursHint" style="margin:0;align-self:end">Usado para calcular o total do mês automaticamente.</p></div><div class="toolbar" style="margin-top:20px"><button class="primary">Salvar</button><button type="button" class="secondary" onclick="modal.close()">Cancelar</button></div></form>`;
   const form = $('funcionarioForm');
   form.onsubmit = event => {
     event.preventDefault();
     const f = Object.fromEntries(new FormData(form));
-    const dados = {id: id || uid(), nome: f.nome.trim(), cargo: f.cargo.trim(), tel: f.tel.trim(), horas: r.horas ?? null, dias: {...(r.dias || {})}};
+    const valorHora = f.valorHora === '' ? null : Math.max(0, Number(f.valorHora) || 0);
+    const dados = {id: id || uid(), nome: f.nome.trim(), cargo: f.cargo.trim(), tel: f.tel.trim(), valorHora, horas: r.horas ?? null, dias: {...(r.dias || {})}};
     gravar([registro('funcionarios', dados)], 'horas');
   };
   $('modal').showModal();
