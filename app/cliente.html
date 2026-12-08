@@ -27,6 +27,14 @@ input:focus{outline:2px solid #4f9b7a;outline-offset:1px}
 .btn-wpp{background:#25d366;color:#062b16}
 .btn-insta{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff}
 .btn-site{background:#28313e;color:#fff;border:1px solid #3b485b}
+.local{margin-top:18px;background:#1b283b;border:1px solid #334760;border-radius:14px;padding:18px}
+.local h3{margin:0 0 4px;font-size:17px;display:flex;align-items:center;gap:8px}
+.local h3 svg{width:18px;height:18px;flex:none;color:#ed642f}
+.local .end{color:#cbd7e7;margin:0 0 12px}
+.local .end b{color:#fff}
+.local iframe{width:100%;height:200px;border:0;border-radius:10px;display:block}
+.local .btn-mapa{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;text-decoration:none;padding:12px;border-radius:12px;font-weight:700;background:#ed642f;color:#fff;margin-top:12px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.local .btn-mapa svg{width:20px;height:20px;flex:none}
 .rodape{text-align:center;margin-top:22px;font-size:12px;color:#aaa}
 [hidden]{display:none!important}
 </style></head><body>
@@ -62,8 +70,12 @@ input:focus{outline:2px solid #4f9b7a;outline-offset:1px}
     <p style="margin-top:16px">Aqui você acompanha seu atendimento na Mec Cantele. Para pedir um orçamento ou agendar um serviço, fale direto com o Gabriel no WhatsApp.</p>
     <div class="acoes">
       <a class="btn-wpp" href="https://wa.me/5549988718823?text=Ol%C3%A1!%20Sou%20cliente%20da%20Mec%20Cantele%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Pedir orçamento no WhatsApp</a>
-      <a class="btn-site" href="../#onde-estamos">Ver endereço e mapa da oficina</a>
-      <a class="btn-insta" href="https://www.instagram.com/oficinamovel_cantele" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>Instagram: @oficinamovel_cantele</a>
+    </div>
+    <div class="local">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Onde estamos</h3>
+      <p class="end"><b>Rua Miguel Goetten Sobrinho, 323</b><br>Santa Cecília, SC — CEP 89540-000</p>
+      <iframe title="Mapa — Mec Cantele" src="https://www.google.com/maps?q=-26.970221,-50.404687&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <a class="btn-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=-26.970221%2C-50.404687" target="_blank" rel="noopener">Abrir no Google Maps</a>
     </div>
     <p style="margin-top:18px"><button class="secundario" type="button" id="btnSair">Sair da minha conta</button></p>
   </div>
