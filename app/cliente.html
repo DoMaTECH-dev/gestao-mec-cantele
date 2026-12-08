@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Área do cliente | Mec Cantele</title><meta name="robots" content="noindex, nofollow"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232b3950'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E"><style>
+*{box-sizing:border-box}
+body{margin:0;background:#14171c;color:#edf1f7;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#8dbaff}
+#telaCliente{min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% -10%,#223a58 0%,#0d1624 52%,#070c14 100%)}
+.cartao{width:min(100%,440px);padding:32px;background:linear-gradient(180deg,#1b283b 0%,#141e2d 100%);border:1px solid #334760;border-radius:18px;box-shadow:0 24px 80px #0009}
+.cartao h1{font-size:25px;margin:0 0 4px}
+.cartao p{color:#aaa;margin:0 0 8px}
+.abas{display:flex;gap:8px;margin:20px 0 6px}
+.abas button{flex:1;padding:11px;border-radius:8px;border:1px solid #3b485b;background:#182337;color:#cbd7e7;cursor:pointer;font:inherit;font-weight:600}
+.abas button.ativa{background:#3f9572;border-color:#2b7255;color:#fff}
+label{display:block;color:#bbb;font-size:13px;margin-top:16px}
+input{background:#141922;color:#eee;border:1px solid #3a4658;border-radius:7px;padding:11px;width:100%;font:inherit;min-height:44px;margin-top:5px}
+input:focus{outline:2px solid #4f9b7a;outline-offset:1px}
+.primario{background:linear-gradient(180deg,#3f9572,#2b7255);color:#fff;border:1px solid #2b7255;border-radius:7px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;width:100%;margin-top:22px;min-height:46px}
+.primario:hover{background:linear-gradient(180deg,#4aa780,#348566)}
+.primario:disabled{opacity:.55;cursor:default}
+.secundario{background:#28313e;color:#eee;border:1px solid #3b485b;border-radius:7px;padding:10px 14px;font:inherit;cursor:pointer}
+.erro{color:#ff9999;min-height:20px;margin:12px 0 0}
+.aviso{color:#f4ca81;font-size:13px;line-height:1.6}
+.area h2{margin:0 0 4px;font-size:22px}
+.area .email{color:#9fb0c7;font-size:13px}
+.acoes{display:grid;gap:10px;margin-top:20px}
+.acoes a{display:block;text-align:center;text-decoration:none;padding:13px;border-radius:9px;font-weight:700}
+.btn-wpp{background:#25d366;color:#062b16}
+.btn-site{background:#28313e;color:#fff;border:1px solid #3b485b}
+.rodape{text-align:center;margin-top:22px;font-size:12px;color:#aaa}
+[hidden]{display:none!important}
+</style></head><body>
+<section id="telaCliente">
+  <div class="cartao" id="cartaoLogin">
+    <h1>Área do cliente</h1>
+    <p>Mec Cantele • Gabriel Cantele</p>
+    <div class="abas">
+      <button type="button" id="abaEntrar" class="ativa">Entrar</button>
+      <button type="button" id="abaCadastro">Criar conta</button>
+    </div>
+    <form id="formEntrar">
+      <label>E-mail<input id="entrarEmail" type="email" autocomplete="username" placeholder="Seu e-mail" required></label>
+      <label>Senha<input id="entrarSenha" type="password" autocomplete="current-password" placeholder="Sua senha" required></label>
+      <button class="primario" type="submit" id="btnEntrar">Entrar</button>
+      <p class="erro" id="erroEntrar" role="alert"></p>
+    </form>
+    <form id="formCadastro" hidden>
+      <label>Nome completo<input id="cadNome" type="text" autocomplete="name" placeholder="Seu nome" required></label>
+      <label>E-mail<input id="cadEmail" type="email" autocomplete="email" placeholder="Seu e-mail" required></label>
+      <label>Senha (mínimo 6 caracteres)<input id="cadSenha" type="password" autocomplete="new-password" placeholder="Crie uma senha" required minlength="6"></label>
+      <label>Confirmar senha<input id="cadSenha2" type="password" autocomplete="new-password" placeholder="Repita a senha" required minlength="6"></label>
+      <button class="primario" type="submit" id="btnCadastro">Criar minha conta</button>
+      <p class="erro" id="erroCadastro" role="alert"></p>
+      <p class="aviso">Ao criar a conta, seus dados ficam só com a oficina. Orçamentos e serviços são enviados pela Mec Cantele no WhatsApp.</p>
+    </form>
+    <p class="rodape"><a href="../">← Voltar ao site</a> &nbsp;·&nbsp; <a href="./">Sou o administrador</a></p>
+    <p class="rodape">Desenvolvido por DoMaTECH</p>
+  </div>
+  <div class="cartao area" id="cartaoArea" hidden>
+    <h2 id="saudacao">Olá!</h2>
+    <p class="email" id="emailCliente"></p>
+    <p style="margin-top:16px">Aqui você acompanha seu atendimento na Mec Cantele. Para pedir um orçamento ou agendar um serviço, fale direto com o Gabriel no WhatsApp.</p>
+    <div class="acoes">
+      <a class="btn-wpp" href="https://wa.me/5549988718823?text=Ol%C3%A1!%20Sou%20cliente%20da%20Mec%20Cantele%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+      <a class="btn-site" href="../#onde-estamos">Ver endereço e mapa da oficina</a>
+      <a class="btn-site" href="https://www.instagram.com/oficinamovel_cantele" target="_blank" rel="noopener">Instagram: @oficinamovel_cantele</a>
+    </div>
+    <p style="margin-top:18px"><button class="secundario" type="button" id="btnSair">Sair da minha conta</button></p>
+  </div>
+</section>
+<script type="module" src="./cliente.js"></script>
+</body></html>
