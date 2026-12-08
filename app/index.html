@@ -1,0 +1,732 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gabriel Cantele | Mec Cantele</title><meta name="robots" content="noindex, nofollow"><link rel="icon" type="image/svg+xml"><style>*{box-sizing:border-box}body{margin:0;background:#191919;color:#eee;font:15px system-ui}header{padding:24px;border-bottom:1px solid #383838;display:flex;align-items:center;gap:16px}header strong{font-size:23px}small{color:#aaa}aside{width:230px;padding:18px;flex-shrink:0;border-right:1px solid #303030}nav button{display:block;width:100%;text-align:left;background:none;color:#ddd;border:0;padding:15px 10px;border-radius:8px;cursor:pointer}nav button:hover,nav button.active{background:#26374d;color:#8dbaff}main{padding:28px;flex:1;min-width:0}.layout{display:flex;min-height:85vh}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.panel,.metric{border:1px solid #383838;border-radius:12px;padding:18px;background:#1d1d1d}.metric b{display:block;font-size:28px;margin-top:16px}.panel{margin-top:20px}h2,h3{margin-top:0}button{font:inherit;cursor:pointer}.primary{background:#3979ce;color:white;border:0;border-radius:7px;padding:11px 16px}.secondary{background:#292929;color:#eee;border:1px solid #444;border-radius:7px;padding:8px 12px}input,select,textarea{background:#151515;color:#eee;border:1px solid #444;border-radius:7px;padding:11px;width:100%;font:inherit}label{display:block;color:#bbb;font-size:13px}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}label input,label select{margin-top:5px}form{margin-bottom:16px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:13px 9px;border-bottom:1px solid #333;white-space:nowrap}th{color:#aaa} .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.toolbar input{flex:1;min-width:120px}.bars{height:190px;display:flex;align-items:end;gap:18px;border-bottom:1px solid #444;padding:10px 12px 0;background:repeating-linear-gradient(to top,transparent 0 44px,#303030 45px 46px)}.bar{flex:1;background:#3979ce;border-radius:5px 5px 0 0;min-height:3px}.months{display:flex;justify-content:space-around;color:#aaa;font-size:12px;margin-top:8px}.service{padding:15px;border:1px solid #383838;border-radius:9px;margin-top:10px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}footer{padding:18px;text-align:center;color:#888;font-size:12px}dialog{background:#202020;color:#eee;border:1px solid #444;border-radius:12px;width:min(850px,95vw);max-height:90vh;overflow:auto}dialog::backdrop{background:#0009}.line{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px;margin:8px 0;align-items:center}.total{text-align:right;font-size:24px;font-weight:bold;margin:20px 0}@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}aside{width:180px}main{padding:16px}.fields{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){aside{width:128px;padding:7px}nav button{font-size:12px;padding:13px 3px}main{padding:12px}.metric{padding:10px}.metric b{font-size:20px}.cards{gap:8px}.panel{padding:12px}.fields{grid-template-columns:1fr}.line{grid-template-columns:1fr 1fr}.bars{gap:8px;height:140px}header{padding:18px}header strong{font-size:20px}}@media print{body{background:white;color:black}header,aside,main,footer,dialog button{display:none!important}dialog{position:absolute;inset:0;margin:0;width:100%;max-height:none;background:white;color:black;border:0}dialog input,dialog select{color:black;background:white;border:0}dialog::backdrop{display:none}}
+@media screen{body{background:#14171c;color:#edf1f7}header{position:sticky;top:0;z-index:5;background:#1b2028;padding:15px 24px;border-color:#303744}header strong{letter-spacing:1px}aside{background:#1b2028;border-color:#303744;width:240px}nav{position:sticky;top:100px}nav button{display:flex;align-items:center;gap:12px;font-weight:500;margin:4px 0;padding:13px;border-radius:9px}nav button.active{background:#243c60;color:#a9ceff;box-shadow:inset 3px 0 #5599ff}nav svg{width:20px;height:20px;flex:none}main{max-width:1500px;margin:auto;width:100%;align-self:start;padding:30px}h2{font-size:27px;letter-spacing:-.5px;margin-bottom:20px}h3{font-size:17px}.panel,.metric,.tablewrap{background:#1c222b;border:1px solid #303947;border-radius:14px;box-shadow:0 5px 18px #0002}.metric{min-height:125px;border-top:3px solid #498ee8}.metric small{font-size:13px;color:#b0bdce}.metric b{font-size:clamp(18px,2.1vw,29px);overflow-wrap:anywhere}.cards{margin-top:15px}.primary{background:#3278d5;font-weight:650;min-height:44px}.primary:hover{background:#458bea}.secondary{background:#28313e;border-color:#3b485b;min-height:40px}.secondary:hover{background:#36475e}input,select,textarea{background:#141922;border-color:#3a4658;min-height:44px}input:focus,select:focus,textarea:focus{outline:2px solid #589bfa;outline-offset:1px}td,th{padding:15px;border-color:#303947}th{background:#252e3b}tr:hover td{background:#242e3b}.service{background:#202833;border-color:#354253;display:flex;align-items:center;justify-content:space-between;gap:12px}.service p{margin:0}.bar{background:linear-gradient(0deg,#285eb1,#599eff)}.quick{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.quick button{flex:1;min-width:150px}.status{display:inline-block;padding:5px 10px;border-radius:20px;font-size:12px;background:#293e59;color:#a9ceff}.status.good{background:#173c30;color:#8be0b2}.status.wait{background:#45351e;color:#f4ca81}.status.bad{background:#492a30;color:#ffb0b0}dialog{padding:25px;background:#1c222b;border-color:#42516a}dialog h2{padding-bottom:12px;border-bottom:1px solid #394657}.collapsed aside{display:none}.line label{min-width:0}.line{align-items:end}.topspacer{flex:1}.menuToggle{display:grid;place-items:center;width:44px;height:44px}.line input{margin-top:5px}footer{border-top:1px solid #303744}.dashboard-panels{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}.dashboard-panels .panel{min-width:0}@media(max-width:1000px){aside{width:200px}.dashboard-panels{grid-template-columns:1fr}}@media(max-width:650px){header{padding:12px;gap:10px}header strong{font-size:17px}header small{font-size:11px}aside{position:fixed;top:76px;bottom:0;left:0;z-index:4;width:235px;overflow:auto;box-shadow:8px 0 30px #0007}nav{position:static}nav button{font-size:14px}main{padding:16px}.metric{min-height:105px;padding:12px}.metric b{font-size:20px}.service{align-items:start;flex-direction:column}.quick button{min-width:130px}.line{grid-template-columns:1fr 1fr}.line label:first-child{grid-column:1/-1}dialog{padding:16px}.toolbar button{flex-grow:1}h2{font-size:23px}}}
+</style><style>body:not(.authenticated)>header,body:not(.authenticated)>.layout,body:not(.authenticated)>footer{display:none}body.authenticated>#loginScreen{display:none}#loginScreen{min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#22364e 0%,#191919 60%)}.loginCard{width:min(100%,420px);padding:32px;background:#202020;border:1px solid #3a4656;border-radius:18px;box-shadow:0 20px 65px #0006}.loginCard h1{font-size:26px;margin:16px 0 6px}.loginCard label{margin-top:18px}.loginCard .primary{width:100%;margin-top:22px}.loginCard p{color:#aaa}.loginLogo{display:grid;place-items:center;width:58px;height:58px;background:#263b57;border-radius:14px;color:#8dbaff;font-size:30px}.loginError{color:#ff9999!important;min-height:20px}.loginFooter{text-align:center;margin-top:22px;font-size:12px;color:#aaa}.passwordRow{display:flex;gap:6px;margin-top:5px}.passwordRow input{margin:0;min-width:0}</style><style>@media screen{body{background:#141c2b;color:#e2e8f4}header{background:#111827;border-color:#263348}aside{background:#111827;width:190px;border-color:#263348}main{max-width:none;padding:20px}.panel,.metric,.tablewrap,dialog{background:#1d293c;border-color:#304059}.primary{background:#ed642f}.secondary,input,select,textarea{background:#182337;border-color:#34435a}nav button.active{background:#332b32;color:#ff9367;box-shadow:inset 3px 0 #f66b32}.erp{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px}.erpbox{background:#1c283a;border:1px solid #2b3950;border-radius:9px;padding:15px;margin-bottom:12px}.erp h3{margin-bottom:12px}.erpstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.erpstats b{font-size:25px;display:block;margin-top:8px}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.cal button{padding:7px 0;background:transparent;color:#dbe4f4;border:0;border-radius:5px;font-size:12px}.cal button.sel{background:#ef682f;color:white}.cal small{text-align:center}.timeline{min-width:650px}.timehead,.techrow{display:grid;grid-template-columns:145px repeat(8,minmax(55px,1fr));gap:2px}.timehead{font-size:11px;color:#92a3bb;text-align:center;padding:12px 0}.techrow{min-height:100px;border-top:1px solid #344159;position:relative;align-items:stretch}.techname{grid-column:1;padding:12px 4px;font-size:13px;align-self:center}.job{border:0;border-left:3px solid #25b979;background:#17463e;color:#e0f8ef;text-align:left;border-radius:5px;padding:9px;overflow:hidden;font-size:11px;z-index:1;min-width:0;align-self:stretch;margin:5px 0}.job.wait{background:#233f69;border-color:#478ef4}.job.done{background:#39404f;border-color:#f07839}.job b{display:block;font-size:12px;margin:5px 0}.techrow:before{content:'';position:absolute;left:145px;right:0;top:0;bottom:0;background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#2a374b calc(12.5% - 1px) 12.5%);pointer-events:none}.erpbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.erpbar h2{margin:0 auto 0 0}.erpbox p{font-size:13px}.erpbox small{color:#a0afc5}.erpbox hr{border:0;border-top:1px solid #344159}.erpbox .primary{font-size:13px}.erpbox .secondary{font-size:12px}@media(max-width:1100px){.erp{grid-template-columns:1fr}.erpright{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}}@media(max-width:650px){.erpstats{grid-template-columns:1fr 1fr}.erpbar h2{font-size:20px}.erpbox{padding:10px}}}</style><style>.hoursSummary{margin-top:12px;padding:10px 12px;border:1px solid #34435a;border-radius:8px;background:#182337;color:#b9c7da;font-size:13px;line-height:1.7}.hoursSummary[hidden]{display:none}.hoursSummary b{color:#fff}.hoursBar{display:inline-block;width:90px;height:7px;margin:0 6px;background:#2c3b50;border-radius:99px;overflow:hidden;vertical-align:middle}.hoursBar i{display:block;height:100%;background:linear-gradient(90deg,#f66b32,#ffab6b);border-radius:99px}.execInfo{display:block;max-width:170px;white-space:normal;font-size:12px;line-height:1.5;color:#b9c7da}.execInfo.muted{color:#7e8da2}@media(max-width:650px){.hoursBar{width:60px}}</style><template id="arteCantele">
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="390" viewBox="0 0 500 390" role="img" aria-label="Cantele — pistões cruzados e vela de ignição" stroke-linejoin="round" stroke-linecap="round" fill-rule="evenodd">
+  <defs>
+    <g id="pistao">
+      <!-- Biela, olhal e bronzina -->
+      <path fill="#aeb5b6" stroke="#1b2023" stroke-width="6" d="M -18 9 C -27 25 -27 43 -19 61 L -12 211 C -12 231 -17 248 -32 261 C -47 271 -54 287 -51 307 L -58 312 L -55 328 L -47 328 C -40 352 -20 363 0 363 C 22 363 41 350 47 329 L 55 327 L 56 312 L 48 306 C 49 286 43 272 29 260 C 17 248 12 233 12 212 L 19 62 C 29 43 27 25 18 9 Z"/>
+      <path fill="#3b4246" d="M -11 36 C -16 45 -13 57 -12 69 L -5 214 C -4 237 -12 253 -22 266 L -5 258 L 5 258 L 22 265 C 10 247 5 235 5 213 L 12 67 C 14 53 16 42 9 36 Z"/>
+      <path fill="none" stroke="#e5e9e7" stroke-width="4" d="M -17 66 L -10 214 C -10 235 -16 248 -28 260 M 16 66 L 9 212"/>
+      <path fill="#636b6e" stroke="#24282b" stroke-width="4" d="M 0 264 C 22 264 42 282 44 305 C 46 331 28 352 2 354 C -23 355 -42 336 -44 312 C -46 286 -26 265 0 264 Z"/>
+      <path fill="#161b1e" stroke="#e7eae5" stroke-width="5" d="M -2 276 C 17 274 33 287 35 307 C 37 326 22 342 3 344 C -16 346 -31 332 -34 313 C -37 295 -23 279 -2 276 Z"/>
+      <path fill="none" stroke="#929b9c" stroke-width="5" d="M -28 309 C -30 293 -16 283 -3 281 C 11 279 24 287 28 298"/>
+      <path fill="#c7ccca" d="M -51 309 L -43 309 L -40 324 L -49 326 Z M 43 308 L 51 308 L 51 321 L 44 322 Z"/>
+      <path fill="none" stroke="#eef0eb" stroke-width="3" d="M -39 334 C -32 346 -20 352 -11 354 M 10 354 L 17 352"/>
+      <!-- Saia do pistão, canaletas e pino -->
+      <path fill="#788184" stroke="#242a2d" stroke-width="6" d="M -54 -52 C -31 -67 31 -67 54 -52 L 54 16 C 52 30 40 40 25 43 L 19 31 C 8 25 -9 25 -19 31 L -25 43 C -40 40 -51 31 -54 19 Z"/>
+      <path fill="#c2c8c7" d="M -48 -40 C -27 -49 26 -49 48 -40 L 48 15 C 46 25 38 32 29 35 L 24 24 C 7 16 -8 16 -23 24 L -28 34 C -40 30 -46 25 -48 17 Z"/>
+      <path fill="#8f999a" d="M 28 -37 C 36 -37 44 -35 49 -32 L 49 16 C 44 26 37 33 29 35 L 25 24 C 29 10 31 -17 28 -37 Z"/>
+      <path fill="#e8ece8" d="M -45 -26 L -37 -28 L -36 23 L -42 19 Z M -31 -30 L -27 -31 L -27 13 L -30 17 Z"/>
+      <path fill="#353d41" stroke="#e0e4df" stroke-width="3" d="M -52 -54 C -30 -66 28 -67 52 -54 C 28 -45 -30 -45 -52 -54 Z"/>
+      <path fill="none" stroke="#30373a" stroke-width="5" d="M -52 -45 C -26 -34 27 -34 52 -45 M -52 -35 C -24 -24 26 -24 52 -35 M -52 -25 C -26 -14 26 -14 52 -25"/>
+      <path fill="none" stroke="#e1e5e0" stroke-width="2" d="M -50 -41 C -22 -31 26 -31 50 -41 M -50 -31 C -24 -20 24 -20 50 -31"/>
+      <circle cx="0" cy="3" r="15" fill="#323a3d" stroke="#f0f2ed" stroke-width="3"/>
+      <circle cx="0" cy="3" r="7.5" fill="#b8c1c0"/>
+      <path fill="none" stroke="#525d60" stroke-width="2" d="M 20 12 L 30 10 M -43 17 L -35 20"/>
+    </g>
+    <path id="letraE" d="M 0 0 L 28 0 L 29 11 L 26 11 L 23 5 L 11 5 L 11 16 L 19 16 L 21 12 L 24 12 L 24 25 L 21 25 L 19 21 L 11 21 L 11 34 L 23 34 L 27 26 L 30 26 L 28 39 L 0 39 L 0 36 L 4 34 L 4 5 L 0 3 Z"/>
+  </defs>
+  <use href="#pistao" transform="matrix(.682 -.731 .731 .682 142 102)"/>
+  <use href="#pistao" transform="matrix(-.682 -.731 -.731 .682 358 102)"/>
+  <!-- Vela central, eletrodo e faíscas -->
+  <path fill="#adb5b6" stroke="#262d31" stroke-width="5" d="M 244 43 L 244 19 C 244 6 261 6 262 19 L 262 40 L 266 48 L 267 120 L 272 131 L 273 171 L 231 171 L 232 132 L 238 120 L 240 48 Z"/>
+  <path fill="#eaeeea" d="M 247 19 C 248 11 256 12 258 18 L 257 32 L 246 32 Z M 242 50 L 250 47 L 248 117 L 240 119 Z"/>
+  <path fill="#647074" d="M 254 37 L 263 36 L 265 45 L 253 47 Z M 257 53 L 264 52 L 266 118 L 257 118 Z"/>
+  <path fill="none" stroke="#3c464a" stroke-width="4" d="M 241 59 L 264 59 M 240 69 L 264 69 M 240 79 L 265 79 M 239 89 L 265 89 M 239 99 L 265 99"/>
+  <path fill="none" stroke="#f4f5f0" stroke-width="2" d="M 242 55 L 257 55 M 242 65 L 258 65 M 242 75 L 258 75 M 241 85 L 258 85 M 241 95 L 258 95"/>
+  <path fill="#778084" stroke="#292f31" stroke-width="4" d="M 234 121 L 270 121 L 277 134 L 273 151 L 231 151 L 227 135 Z"/>
+  <path fill="#dce0dc" d="M 235 124 L 244 124 L 241 147 L 233 146 Z M 254 124 L 265 124 L 270 133 L 268 146 L 255 147 Z"/>
+  <path fill="#8f999b" stroke="#2a3033" stroke-width="4" d="M 232 241 L 271 241 L 268 275 L 259 281 L 259 297 L 247 297 L 247 280 L 235 275 Z"/>
+  <path fill="none" stroke="#d9ddd8" stroke-width="3" d="M 236 249 L 267 246 M 236 256 L 266 253 M 237 263 L 265 260 M 238 270 L 265 267"/>
+  <path fill="#d3bd83" d="M 251 303 L 258 303 L 254 355 Z M 240 310 L 231 344 L 226 349 L 231 322 Z M 267 311 L 279 329 L 282 347 L 272 334 Z M 232 301 L 220 310 L 202 312 L 217 304 Z M 274 300 L 295 305 L 305 314 L 286 310 Z"/>
+  <!-- Plaqueta e filetes esmaltados -->
+  <path fill="#536662" stroke="#202b2a" stroke-width="5" d="M 145 157 L 355 157 C 384 157 399 178 398 204 C 397 232 379 250 351 250 L 146 250 C 116 250 100 233 100 206 C 100 179 117 158 145 157 Z"/>
+  <path fill="#8da99c" stroke="#c3d6c8" stroke-width="3" d="M 146 164 L 353 164 C 378 164 391 182 391 204 C 391 226 374 242 351 242 L 147 242 C 123 242 107 227 107 206 C 107 183 123 164 146 164 Z"/>
+  <path fill="#aec5b6" d="M 144 172 L 355 172 C 374 172 383 184 384 199 L 382 214 C 378 227 368 235 351 235 L 148 235 C 128 235 116 225 115 208 C 114 188 125 174 144 172 Z"/>
+  <path fill="none" stroke="#d6e1d5" stroke-width="2" d="M 120 198 C 123 181 135 176 147 176 L 350 176"/>
+  <path fill="none" stroke="#809a8e" stroke-width="2" d="M 145 231 L 351 231 C 366 231 377 225 380 215"/>
+  <!-- CANTELE em contornos, para não depender de fontes instaladas -->
+  <g fill="#173e35" transform="matrix(.92 0 0 1 9 0)">
+    <path transform="matrix(1 0 0 1 135 185)" d="M 31 2 L 31 14 L 28 14 C 26 7 23 4 18 4 C 11 4 8 11 8 20 C 8 30 12 35 19 35 C 25 35 28 31 30 27 L 33 29 C 30 36 25 40 17 40 C 6 40 0 32 0 21 C 0 8 7 0 18 0 C 23 0 26 2 28 3 L 29 1 Z"/>
+    <path transform="matrix(1 0 0 1 171 185)" d="M 14 0 L 21 0 L 33 34 L 37 36 L 37 39 L 20 39 L 20 36 L 24 34 L 21 26 L 10 26 L 7 34 L 12 36 L 12 39 L 0 39 L 0 36 L 3 34 Z M 12 21 L 20 21 L 16 8 Z"/>
+    <path transform="matrix(1 0 0 1 210 185)" d="M 0 0 L 11 0 L 29 26 L 29 5 L 24 3 L 24 0 L 38 0 L 38 3 L 34 5 L 34 39 L 29 39 L 9 10 L 9 34 L 14 36 L 14 39 L 0 39 L 0 36 L 4 34 L 4 5 L 0 3 Z"/>
+    <path transform="matrix(1 0 0 1 250 185)" d="M 1 0 L 33 0 L 34 12 L 31 12 L 27 5 L 21 5 L 21 34 L 26 36 L 26 39 L 8 39 L 8 36 L 13 34 L 13 5 L 7 5 L 3 12 L 0 12 Z"/>
+    <use href="#letraE" transform="matrix(1 0 0 1 287 185)"/>
+    <path transform="matrix(1 0 0 1 321 185)" d="M 0 0 L 17 0 L 17 3 L 12 5 L 12 34 L 22 34 L 27 25 L 30 25 L 28 39 L 0 39 L 0 36 L 4 34 L 4 5 L 0 3 Z"/>
+    <use href="#letraE" transform="matrix(1 0 0 1 355 185)"/>
+  </g>
+</svg>
+</template>
+<script>
+const emblema=document.getElementById('arteCantele').content.querySelector('svg');
+document.querySelector('link[rel="icon"]').href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(emblema.outerHTML);
+
+// Um único desenho para a tela e para a impressão. As curvas não viram pixels no PDF.
+function formaDoEmblema(){
+  const comandos=['q 0.002 0 0 -0.002564102564 0 1 cm 1 J 1 j'];
+  const operadores={M:'m',L:'l',C:'c',Z:'h'};
+  function cor(hex){
+    return hex.slice(1).match(/../g).map(part=>(parseInt(part,16)/255).toFixed(4)).join(' ');
+  }
+  function circulo(no){
+    const x=+no.getAttribute('cx'),y=+no.getAttribute('cy'),r=+no.getAttribute('r'),k=r*.55228475;
+    return `${x+r} ${y} m ${x+r} ${y+k} ${x+k} ${y+r} ${x} ${y+r} c
+      ${x-k} ${y+r} ${x-r} ${y+k} ${x-r} ${y} c
+      ${x-r} ${y-k} ${x-k} ${y-r} ${x} ${y-r} c
+      ${x+k} ${y-r} ${x+r} ${y-k} ${x+r} ${y} c h`;
+  }
+  function desenhar(no){
+    if(no.localName==='defs')return;
+    comandos.push('q');
+    const matriz=no.getAttribute('transform'), tinta=no.getAttribute('fill'), traco=no.getAttribute('stroke');
+    if(matriz)comandos.push(matriz.slice(7,-1)+' cm');
+    if(tinta && tinta!=='none')comandos.push(cor(tinta)+' rg');
+    if(traco)comandos.push(cor(traco)+' RG',no.getAttribute('stroke-width')+' w');
+    if(no.localName==='use'){
+      desenhar(emblema.querySelector(no.getAttribute('href')));
+    }else if(no.localName==='g' || no.localName==='svg'){
+      for(const filho of no.children)desenhar(filho);
+    }else{
+      if(no.localName==='circle')comandos.push(circulo(no));
+      else for(const [,op,coords] of no.getAttribute('d').matchAll(/([MLCZ])([^MLCZ]*)/g)){
+        comandos.push(coords.trim()+' '+operadores[op]);
+      }
+      comandos.push(traco?(tinta==='none'?'S':'B*'):'f*');
+    }
+    comandos.push('Q');
+  }
+  desenhar(emblema);
+  comandos.push('Q');
+  const desenho=comandos.join('\n');
+  return `<< /Type /XObject /Subtype /Form /BBox [0 0 1 1] /Resources << >> /Length ${desenho.length} >>\nstream\n${desenho}\nendstream`;
+}
+// Gerador PDF local, sem dependências externas. Helvetica / WinAnsi.
+window.jspdf={jsPDF:class{
+constructor(){this.pages=[[]];this.fs=11;this.tc='0';this.fc='0';this.dc='0';}
+cmd(s){this.pages.at(-1).push(s)} mm(v){return (v*72/25.4).toFixed(2)} color(a){return a.length===1?`${a[0]/255} g`:a.map(v=>(v/255).toFixed(3)).join(' ')+' rg'}
+setFillColor(...a){this.fc=this.color(a)} setTextColor(...a){this.tc=this.color(a)} setDrawColor(...a){this.dc=this.color(a).replace(/rg$/,'RG').replace(/g$/,'G')} setFontSize(n){this.fs=n}
+rect(x,y,w,h){this.cmd(`${this.fc} ${this.mm(x)} ${this.mm(297-y-h)} ${this.mm(w)} ${this.mm(h)} re f`)}
+line(x,y,x2,y2){this.cmd(`${this.dc} ${this.mm(x)} ${this.mm(297-y)} m ${this.mm(x2)} ${this.mm(297-y2)} l S`)}
+image(x,y,w,h){this.cmd(`q ${(w*72/25.4).toFixed(2)} 0 0 ${(h*72/25.4).toFixed(2)} ${(x*72/25.4).toFixed(2)} ${((297-y-h)*72/25.4).toFixed(2)} cm /Logo Do Q`)}
+text(s,x,y){for(const [i,t] of (Array.isArray(s)?s:[s]).entries()){let b='';for(const c of String(t)){let n=c.charCodeAt(0);n=({'—':151,'–':150,'•':149,'€':128,'’':146,'“':147,'”':148})[c]??n;b+=(n<=255?n:63).toString(16).padStart(2,'0')}this.cmd(`BT ${this.tc} /F1 ${this.fs} Tf ${this.mm(x)} ${this.mm(297-y-i*this.fs*.4)} Td <${b}> Tj ET`)}}
+splitTextToSize(s,w){const max=Math.max(1,Math.floor(w*72/25.4/(this.fs*.59)));return String(s).split('\n').flatMap(p=>{let out=[];while(p.length>max){let k=p.lastIndexOf(' ',max);if(k<1)k=max;out.push(p.slice(0,k));p=p.slice(k).trimStart()}return [...out,p]})}
+addPage(){this.pages.push([])} autoPrint(){this.printOnOpen=true}
+output(mode){
+const printAction=this.printOnOpen?' /OpenAction << /Type /Action /S /Named /N /Print >>':'';
+const o=[`<< /Type /Catalog /Pages 2 0 R${printAction} >>`,'','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+  '<< /Type /ExtGState /ca 0.15 /CA 0.15 /BM /Multiply >>',formaDoEmblema()];
+let kids=[];for(const p of this.pages){let id=o.length+1; kids.push(id+' 0 R');let stream=p.join('\n');o.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R >> /ExtGState << /GS1 4 0 R >> /XObject << /Logo 5 0 R /Marca 5 0 R >> >> /Contents ${id+1} 0 R >>`,`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`)}o[1]=`<< /Type /Pages /Count ${kids.length} /Kids [${kids.join(' ')}] >>`;let s='%PDF-1.4\n', offsets=[0];o.forEach((v,i)=>{offsets.push(s.length);s+=`${i+1} 0 obj\n${v}\nendobj\n`});let x=s.length;s+=`xref\n0 ${offsets.length}\n0000000000 65535 f \n`+offsets.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;let blob=new Blob([s],{type:'application/pdf'});return mode==='bloburl'?URL.createObjectURL(blob):blob}
+save(name){let a=document.createElement('a');a.href=this.output('bloburl');a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+}};
+</script>
+<style>@media screen{body{background:#202a39}header,aside{background:#273345}}</style><style>
+#loginScreen{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,#223a58 0%,#0d1624 52%,#070c14 100%)}
+#loginScreen .loginBg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#loginScreen .loginCard{position:relative;z-index:2;background:linear-gradient(180deg,#1b283b 0%,#141e2d 100%);border-color:#334760;box-shadow:0 24px 80px #0009}
+#loginScreen .loginBg svg,.appBg svg{display:block;width:100%;height:100%}
+.loginWrap{width:min(1040px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);align-items:center;gap:clamp(30px,6vw,96px);position:relative}
+.loginIdentity{text-align:center}
+.loginIdentity img{display:block;object-fit:contain;width:clamp(190px,28vw,350px);height:auto;margin:auto}
+.loginIdentity p{color:#cbd7e7;font-weight:600;font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.loginCard h1{margin-top:0}.loginCard form{margin-bottom:0}
+.loginCard .primary:hover{background:#cc5125}
+.erp>section{min-width:0}
+#syncStatus{padding:5px 12px;font-size:12px;text-align:center;background:#1c293a;color:#acd7bc}
+#syncStatus:empty{display:none}
+#syncStatus[data-state="wait"]{color:#ffd698}
+body:not(.authenticated) #syncStatus{display:none}
+.cloudNote{font-size:13px;color:#f4ca81}
+@media(max-width:740px){#loginScreen{padding:20px 16px}.loginWrap{grid-template-columns:minmax(0,420px);justify-content:center;gap:16px}.loginIdentity img{width:120px}.loginIdentity p{display:none}#loginScreen .loginCard{padding:24px}}
+.appBg{display:none}
+body.authenticated .appBg{display:block;position:fixed;inset:0;z-index:0;pointer-events:none}
+body.authenticated>.layout,body.authenticated>footer{position:relative;z-index:1}
+@media(max-width:650px){header>div{min-width:0}header strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header>div small,header>small{display:none}}
+</style><style>
+.employeeHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.employeeHead h3{margin:0}
+.toolbar.compact{margin-bottom:0;flex-wrap:nowrap}
+.toolbar.compact button{flex:0 0 auto}
+.hoursHint{color:#aab7c9;font-size:13px;margin:10px 0 0;line-height:1.7}
+#horarios .cards{grid-template-columns:repeat(4,1fr)}
+#syncStatus{position:relative;z-index:1}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:repeat(2,1fr)}#horarios .cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.cards{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:1fr}.employeeHead{align-items:flex-start}.toolbar.compact{width:100%}.toolbar.compact button{flex:1;min-height:38px}dialog{width:calc(100vw - 20px);max-width:calc(100vw - 20px);padding:14px}main{padding:14px}header{padding:10px}}
+</style><style>
+/* Painel inicial: três botões grandes, sem menu lateral */
+body.authenticated .layout{display:block;min-height:calc(100vh - 150px)}
+body.authenticated main{max-width:1180px;margin:0 auto;padding:30px clamp(16px,3vw,34px) 40px}
+.home{min-height:calc(100vh - 235px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;padding:8px 0 24px}
+.homeIntro{text-align:center;max-width:720px}
+.homeKicker{display:inline-block;color:#8fd3ae;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.homeIntro h2{font-size:clamp(27px,4vw,44px);line-height:1.1;margin:0;letter-spacing:-1px}
+.homeActions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:100%;max-width:1000px}
+.homeCard{position:relative;overflow:hidden;isolation:isolate;border:0;border-radius:22px;padding:28px 26px 24px;text-align:left;color:#fff;background:linear-gradient(145deg,#35745a 0%,#1e523b 48%,#0f3627 100%);box-shadow:0 18px 44px #00000052,inset 0 1px #ffffff4d;min-height:218px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;transition:transform .18s ease,box-shadow .18s ease;cursor:pointer}
+.homeCard:before{content:"";position:absolute;z-index:-1;width:190px;height:190px;right:-70px;top:-80px;border-radius:50%;background:radial-gradient(circle,#ffffff38,#ffffff00 68%)}
+.homeCard:after{content:"";position:absolute;z-index:-1;width:150px;height:150px;left:-60px;bottom:-85px;border-radius:50%;background:radial-gradient(circle,#0c3c2838,#0c3c2800 70%)}
+.homeCard:hover,.homeCard:focus-visible{transform:translateY(-5px);box-shadow:0 26px 54px #00000066,inset 0 1px #ffffff59;outline:none}
+.homeCard .homeIcon{display:grid;place-items:center;width:62px;height:62px;border-radius:18px;background:#ffffff24;border:1px solid #ffffff3d;margin-bottom:16px}
+.homeCard .homeIcon svg{width:32px;height:32px}
+.homeCard strong{display:block;font-size:clamp(22px,2.3vw,27px);line-height:1.1;letter-spacing:-.4px;margin-bottom:7px}
+.homeCard small{display:block;font-size:13.5px;line-height:1.45;color:#fff;opacity:.9;font-weight:500}
+.homeCard .homeGo{display:flex;align-items:center;gap:7px;margin-top:18px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.94}
+.homeCard .homeGo span{font-size:17px;line-height:1;transform:translateY(-1px)}
+.homeSummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;max-width:1000px}
+.homeStat{background:#1d293c;border:1px solid #304059;border-radius:14px;padding:15px 18px;text-align:left;box-shadow:0 8px 22px #00000024}
+.homeStat small{display:block;color:#9fb0c7;font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.homeStat b{display:block;color:#f3f7fc;font-size:24px;line-height:1.2;margin-top:5px}
+.pageBar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.pageBar .pageContext{color:#93a5bc;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.homeBack{display:inline-flex;align-items:center;gap:7px;background:#182337;border-color:#34435a}
+.pageSub{color:#aab8ca;font-size:14px;line-height:1.6;margin:-12px 0 20px}
+.clientInfo{margin:-4px 0 16px;padding:11px 13px;border:1px solid #2f6b53;border-radius:9px;background:#163a2c;color:#d7f2e4;font-size:12.5px;line-height:1.65}
+.clientInfo b{color:#fff}
+.clientInfo.muted{background:#182337;border-color:#34435a;color:#a9b8ca}
+.clientInfo.alert{background:#3a2a1c;border-color:#7a552e;color:#ffd6a8}
+.hoursHelp{margin:-6px 0 18px;padding:11px 13px;border-left:3px solid #6b7c92;border-radius:8px;background:#182337;color:#b8c5d6;font-size:12.5px;line-height:1.65}
+.hoursHelp b{color:#fff}
+.hoursDaysTitle{margin:14px 0 7px}
+.hoursDays{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.hoursDay{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid #2f3d50;border-radius:8px;background:#182337;font-size:13px}
+.hoursDay span{color:#aab8ca}
+.hoursDay b{color:#fff;white-space:nowrap}
+.hoursDay b small{color:#9fb0c7;font-weight:600;margin-left:5px;font-size:11.5px}
+.hoursSummaryCards{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 16px}
+.employeeFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.itemsGroup{margin-top:14px;padding:14px;border:1px solid #2f3d50;border-radius:12px;background:#182337}
+.itemsTitle{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:#cfe0d8}
+.itemsTitle:before{content:"";width:4px;height:16px;border-radius:3px;background:#3f9572}
+.itemsGroup .line{grid-template-columns:2fr .8fr 1fr auto;margin:7px 0}
+.itemsGroup .itemsEmpty{display:none;color:#8fa0b6;font-size:13px;margin:2px 0 10px}
+.itemsGroup .itemsEmpty.show{display:block}
+.itemsGroup .addItem{margin-top:10px}
+.itemsTotal{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:10px 12px;border:1px solid #31475e;border-left:3px solid #3f9572;border-radius:9px;background:#122333;color:#b9c9dc;font-size:13px}
+.itemsTotal b{color:#fff;font-size:17px;white-space:nowrap}
+.budgetTotals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;padding:14px;border:1px solid #2f3d50;border-radius:12px;background:#182337}
+.budgetPart small{display:block;color:#9fb0c7;font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.budgetPart b{display:block;color:#f3f7fc;font-size:18px;margin-top:4px}
+.budgetTotals .total{grid-column:1/-1;margin:0;padding-top:10px;border-top:1px solid #34435a;text-align:left;font-size:22px}
+@media(max-width:650px){.hoursDays{grid-template-columns:1fr}.hoursSummaryCards{grid-template-columns:1fr 1fr}.employeeFields{grid-template-columns:1fr}.itemsGroup .line{grid-template-columns:1fr 1fr}.itemsGroup .line label:first-child{grid-column:1/-1}.budgetTotals{grid-template-columns:1fr}}
+@media(max-width:900px){.home{min-height:auto;padding:16px 0 30px}.homeActions{grid-template-columns:1fr;max-width:620px;gap:13px}.homeCard{min-height:0;flex-direction:row;align-items:center;gap:16px;padding:20px 20px 18px;border-radius:18px}.homeCard .homeIcon{margin:0;width:54px;height:54px;flex:0 0 auto;border-radius:16px}.homeCard .homeText{flex:1;min-width:0}.homeCard strong{font-size:21px;margin-bottom:4px}.homeCard .homeGo{margin:0;flex:0 0 auto;font-size:0;gap:0}.homeCard .homeGo span{font-size:24px}.homeSummary{max-width:620px}}
+@media(max-width:650px){body.authenticated main{padding:16px 12px 28px}.home{gap:22px;padding-top:4px}.homeIntro h2{font-size:26px}.homeCard{padding:17px 16px}.homeCard .homeIcon{width:48px;height:48px;border-radius:14px}.homeCard .homeIcon svg{width:26px;height:26px}.homeCard strong{font-size:19px}.homeCard small{font-size:12.5px}.homeSummary{grid-template-columns:1fr 1fr;gap:9px}.homeStat{padding:12px}.homeStat b{font-size:19px}.homeStat:last-child{grid-column:1/-1}.pageBar{margin-bottom:10px}}
+@media(max-width:380px){header{gap:8px}#inicioBtn{display:none}header img{width:46px!important;height:36px!important}}
+/* Verde fica no painel inicial e no login; botões internos em cinza */
+.primary{background:linear-gradient(180deg,#e3e9f1,#cbd6e3)!important;border-color:#d7e0ea!important;color:#172334!important;font-weight:700}
+.primary:hover{background:linear-gradient(180deg,#f0f4f8,#dbe4ee)!important}
+.secondary{background:#465366!important;border-color:#5b6a7e!important;color:#e8eef6!important}
+.secondary:hover{background:#55647a!important;border-color:#6d7d92!important}
+#loginScreen .loginCard .primary{background:linear-gradient(180deg,#3f9572,#2b7255)!important;border-color:#2b7255!important;color:#fff!important}
+#loginScreen .loginCard .primary:hover{background:linear-gradient(180deg,#4aa780,#348566)!important}
+/* Remove o quadrado azul de foco ao clicar/tocar nos botões */
+*{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible){outline:none!important}
+button:focus-visible{outline:2px solid #7b8da3!important;outline-offset:2px}
+input:focus,select:focus,textarea:focus{outline:2px solid #4f9b7a!important;outline-offset:1px}
+</style><style>
+/* Introdução cinematográfica de entrada */
+html.intro-open,html.intro-open body{overflow:hidden!important}
+#intro{position:fixed;inset:0;z-index:9999;display:none;place-items:center;overflow:hidden;background:#04070b;color:#fff;isolation:isolate}
+#intro.show{display:grid}
+#intro.out{pointer-events:none;animation:introFadeOut .62s ease forwards}
+.introBg{position:absolute;inset:0;background:radial-gradient(ellipse 72% 62% at 50% 44%,#17344f 0%,#0b1725 42%,#04070b 100%)}
+.introBg:before{content:"";position:absolute;inset:-2px;background-image:linear-gradient(#cfe4ff0d 1px,transparent 1px),linear-gradient(90deg,#cfe4ff0d 1px,transparent 1px);background-size:54px 54px;-webkit-mask-image:radial-gradient(ellipse 58% 52% at 50% 48%,#000 8%,transparent 76%);mask-image:radial-gradient(ellipse 58% 52% at 50% 48%,#000 8%,transparent 76%);opacity:.6}
+.introBg:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,transparent 22%,#02050aa8 78%,#010306 100%)}
+.introStage{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:clamp(16px,3.2vh,30px);padding:24px;text-align:center;animation:introStageIn .7s cubic-bezier(.16,.8,.24,1) both}
+#intro.out .introStage{animation:introStageOut .62s cubic-bezier(.4,0,.7,1) forwards}
+.introCluster{position:relative;width:clamp(240px,34vw,330px);aspect-ratio:1/1;display:grid;place-items:center}
+.introHalo{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,#2c6ea34d 0%,#1b436626 45%,transparent 70%);filter:blur(6px);opacity:0;animation:introHaloIn 1s .05s ease forwards}
+.introGear{position:absolute;color:#4f7699;opacity:0}
+.introGear.back{inset:0;--o:.42;animation:introFadeIn .8s .05s ease forwards}
+.introGear.back svg{width:100%;height:100%;animation:introSpin 26s linear infinite}
+.introGear svg{display:block;filter:drop-shadow(0 0 12px currentColor)}
+.introWrench{position:absolute;width:82%;height:82%;color:#cfdae6;opacity:0;filter:drop-shadow(0 14px 28px #000b)}
+.introWrench.left{animation:introWrenchL .75s .15s cubic-bezier(.16,.8,.24,1) forwards}
+.introWrench.right{animation:introWrenchR .75s .15s cubic-bezier(.16,.8,.24,1) forwards}
+.introWordmark{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:2px}
+.introMec{font-size:clamp(10px,1.5vw,14px);letter-spacing:.72em;text-indent:.72em;color:#ff9d67;font-weight:800;opacity:0;transform:translateY(8px);animation:introUp .45s .5s ease forwards}
+.introCantele{font-size:clamp(38px,7.6vw,78px);font-weight:900;letter-spacing:.12em;text-indent:.12em;line-height:.94;background:linear-gradient(180deg,#fff 0%,#e2edf8 48%,#93b3d1 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 32px #67a6e03d);opacity:0;transform:translateY(16px) scale(.965);animation:introWord .8s .45s cubic-bezier(.16,.84,.24,1) forwards}
+.introTag{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,18px);color:#a7bdd6;font-size:clamp(9px,1.3vw,12px);letter-spacing:.44em;text-indent:.44em;font-weight:700;opacity:0;animation:introUp .45s .95s ease forwards}
+.introTag i{display:block;width:clamp(24px,5vw,60px);height:1px;background:linear-gradient(90deg,transparent,#ef8a52)}
+.introTag i:last-child{background:linear-gradient(90deg,#ef8a52,transparent)}
+.introProgress{position:absolute;left:0;bottom:0;z-index:5;width:100%;height:2px;background:linear-gradient(90deg,#ef7a3d,#ffc391);transform:scaleX(0);transform-origin:left;animation:introProgress var(--intro-duration,2s) linear forwards}
+.introSparks{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.introSparks i{position:absolute;left:var(--x);bottom:-12px;width:3px;height:3px;border-radius:50%;background:#ffb27d;box-shadow:0 0 10px #ff8f4a;opacity:0;animation:introSpark var(--d,4s) linear var(--delay,0s) infinite}
+@keyframes introFadeOut{to{opacity:0}}
+@keyframes introStageIn{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:scale(1)}}
+@keyframes introStageOut{to{opacity:0;transform:scale(1.07)}}
+@keyframes introSpin{to{transform:rotate(360deg)}}
+@keyframes introFadeIn{from{opacity:0}to{opacity:var(--o,1)}}
+@keyframes introWrenchL{from{opacity:0;transform:translate(-22%,14%) rotate(-30deg) scale(.9)}to{opacity:.92;transform:translate(0,0) rotate(-10deg) scale(1)}}
+@keyframes introWrenchR{from{opacity:0;transform:translate(22%,14%) scaleX(-1) rotate(30deg) scale(.9)}to{opacity:.92;transform:translate(0,0) scaleX(-1) rotate(-10deg) scale(1)}}
+@keyframes introHaloIn{from{opacity:0;transform:scale(.94)}to{opacity:.62;transform:scale(1)}}
+@keyframes introUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes introWord{0%{opacity:0;transform:translateY(16px) scale(.97)}55%{opacity:1;transform:translateY(0) scale(1.005)}75%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes introProgress{to{transform:scaleX(1)}}
+@keyframes introSpark{0%{opacity:0;transform:translateY(0) scale(.6)}10%{opacity:.85}75%{opacity:.5}100%{opacity:0;transform:translateY(-82vh) scale(1.15)}}
+@media(max-width:650px){.introCluster{width:min(76vw,300px)}.introStage{gap:18px}.introTag{letter-spacing:.32em;text-indent:.32em}}
+@media(max-height:520px){.introCluster{width:min(52vh,240px)}.introStage{gap:10px}.introCantele{font-size:clamp(30px,8vh,48px)}}
+@media(prefers-reduced-motion:reduce){#intro .introGear svg{animation:none!important}#intro .introSparks,#intro .introProgress{display:none}#intro .introStage,#intro .introHalo,#intro .introGear,#intro .introWrench,#intro .introMec,#intro .introCantele,#intro .introTag{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}#intro .introHalo{opacity:.62!important;animation:none!important}}
+</style></head><body><section id="loginScreen"><div class="loginBg" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+<defs>
+<pattern id="mechPattern" width="460" height="460" patternUnits="userSpaceOnUse"><g fill="none" stroke="#9fb8d8" stroke-linecap="round" stroke-linejoin="round" opacity=".09"><g transform="translate(110 110)" stroke-width="2"><circle r="36"/><circle r="14"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(0)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(30)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(60)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(90)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(120)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(150)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(180)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(210)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(240)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(270)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(300)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(330)"/></g><g transform="translate(330 120) rotate(18) scale(1.9)" stroke-width="1.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g><g transform="translate(120 340)" stroke-width="2"><path d="M-28 -15 L-14 -32 L14 -32 L28 -15 L28 15 L14 32 L-14 32 L-28 15 Z"/><circle r="14"/><circle r="5"/></g><g transform="translate(330 340) scale(1)" stroke-width="2"><rect x="-24" y="-28" width="48" height="56" rx="8"/><rect x="-11" y="-56" width="22" height="30" rx="5"/><line x1="0" y1="-56" x2="0" y2="-76"/><circle cy="-82" r="6"/><line x1="-24" y1="-14" x2="24" y2="-14"/><line x1="-24" y1="-6" x2="24" y2="-6"/><line x1="-24" y1="2" x2="24" y2="2"/><line x1="0" y1="28" x2="0" y2="46"/><path d="M-15 46h30"/></g></g></pattern>
+<radialGradient id="loginVignette" cx="50%" cy="42%" r="72%">
+<stop offset="0" stop-color="#0a1420" stop-opacity="0"/>
+<stop offset=".62" stop-color="#0a1420" stop-opacity=".22"/>
+<stop offset="1" stop-color="#04070c" stop-opacity=".82"/>
+</radialGradient>
+</defs>
+<rect width="1200" height="800" fill="url(#mechPattern)"/>
+<g fill="none" stroke="#7f9cc4" stroke-linecap="round" stroke-linejoin="round" opacity=".05"><g transform="translate(1000 660)" stroke-width="1.6"><circle r="36"/><circle r="14"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(0)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(30)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(60)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(90)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(120)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(150)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(180)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(210)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(240)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(270)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(300)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(330)"/></g><g transform="translate(190 690) scale(3.2)" stroke-width="1.6"><rect x="-24" y="-28" width="48" height="56" rx="8"/><rect x="-11" y="-56" width="22" height="30" rx="5"/><line x1="0" y1="-56" x2="0" y2="-76"/><circle cy="-82" r="6"/><line x1="-24" y1="-14" x2="24" y2="-14"/><line x1="-24" y1="-6" x2="24" y2="-6"/><line x1="-24" y1="2" x2="24" y2="2"/><line x1="0" y1="28" x2="0" y2="46"/><path d="M-15 46h30"/></g></g>
+<rect width="1200" height="800" fill="url(#loginVignette)"/>
+</svg>
+</div><div class="loginWrap">
+<div class="loginIdentity"><img data-cantele width="300" height="234" alt="Mec Cantele — emblema dos pistões"><p>Manutenção de veículos e máquinas</p></div>
+<div class="loginCard"><h1>Gabriel Cantele</h1><p>Mec Cantele • Gestão de oficina</p><h3 style="margin-top:28px">Acesse sua conta</h3><form id="loginForm" onsubmit="event.preventDefault()"><label>Usuário<input id="loginUser" autocomplete="username" placeholder="Digite seu usuário" required></label><label for="loginPass">Senha</label><div class="passwordRow"><input id="loginPass" type="password" autocomplete="current-password" placeholder="Digite sua senha" required><button type="button" class="secondary" id="togglePass" aria-label="Mostrar senha">Mostrar</button></div><button class="primary" type="submit" id="entrar" disabled>Entrar no sistema</button><p id="loginError" class="loginError" role="alert">Conectando ao Firebase…</p></form><small>Acesso restrito ao administrador</small><p style="margin-top:14px;font-size:13px"><a href="cliente.html" style="color:#8dbaff">Sou cliente — acessar minha área</a> &nbsp;·&nbsp; <a href="../" style="color:#8dbaff">Voltar ao site</a></p><div class="loginFooter">Desenvolvido por DoMaTECH</div></div></div></section><section id="intro" role="dialog" aria-modal="true" aria-label="Introdução Mec Cantele" aria-hidden="true">
+<div class="introBg" aria-hidden="true"></div>
+<div class="introSparks" aria-hidden="true"><i style="--x:8%;--d:4.2s;--delay:.1s"></i><i style="--x:18%;--d:5.1s;--delay:1.2s"></i><i style="--x:29%;--d:3.8s;--delay:.7s"></i><i style="--x:41%;--d:5.6s;--delay:2.1s"></i><i style="--x:57%;--d:4.6s;--delay:.4s"></i><i style="--x:68%;--d:5.3s;--delay:1.7s"></i><i style="--x:79%;--d:4s;--delay:.9s"></i><i style="--x:91%;--d:5.8s;--delay:2.5s"></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="introGearShape"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle r="40"/><circle r="28"/><circle r="9"/><path d="M-28 0h14M14 0h14M0-28v14M0 14v14"/><g stroke-width="2"><rect x="-4.5" y="-51" width="9" height="15" rx="2"/><rect x="-4.5" y="-51" width="9" height="15" rx="2" transform="rotate(30)"/><rect x="-4.5" y="-51" width="9" height="15" rx="2" transform="rotate(60)"/><rect x="-4.5" y="-51" width="9" height="15" rx="2" transform="rotate(90)"/><rect x="-4.5" y="-51" width="9" height="15" rx="2" transform="rotate(120)"/><rect x="-4.5" y="-51" width="9" height="15" rx="2" transform="rotate(150)"/><rect x="-4.5" y="-51" width="9" height="15" rx="2" transform="rotate(180)"/><rect x="-4.5" y="-51" width="9" height="15" rx="2" transform="rotate(210)"/><rect x="-4.5" y="-51" width="9" height="15" rx="2" transform="rotate(240)"/><rect x="-4.5" y="-51" width="9" height="15" rx="2" transform="rotate(270)"/><rect x="-4.5" y="-51" width="9" height="15" rx="2" transform="rotate(300)"/><rect x="-4.5" y="-51" width="9" height="15" rx="2" transform="rotate(330)"/></g></g></g>
+</defs></svg>
+<div class="introStage">
+  <div class="introCluster">
+    <span class="introHalo" aria-hidden="true"></span>
+    <svg class="introGear back" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#introGearShape"/></svg>
+    <svg class="introWrench left" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="introWrench right" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="introWordmark"><span class="introMec">MEC</span><span class="introCantele">CANTELE</span></div>
+  <div class="introTag"><i></i><span>GESTÃO DE OFICINA</span><i></i></div>
+</div>
+<div class="introProgress" aria-hidden="true"></div>
+</section><div class="appBg" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+<defs>
+<g id="engrenagem">
+<circle r="26"/>
+<circle r="9"/>
+<rect x="-4" y="-35" width="8" height="12" rx="2" transform="rotate(0)"/>
+<rect x="-4" y="-35" width="8" height="12" rx="2" transform="rotate(45)"/>
+<rect x="-4" y="-35" width="8" height="12" rx="2" transform="rotate(90)"/>
+<rect x="-4" y="-35" width="8" height="12" rx="2" transform="rotate(135)"/>
+<rect x="-4" y="-35" width="8" height="12" rx="2" transform="rotate(180)"/>
+<rect x="-4" y="-35" width="8" height="12" rx="2" transform="rotate(225)"/>
+<rect x="-4" y="-35" width="8" height="12" rx="2" transform="rotate(270)"/>
+<rect x="-4" y="-35" width="8" height="12" rx="2" transform="rotate(315)"/>
+</g>
+</defs>
+<!-- Engrenagens como marca d'água suave no fundo -->
+<g fill="none" stroke="#7ea0c8" stroke-linecap="round" stroke-linejoin="round" opacity=".055">
+<use href="#engrenagem" transform="translate(80 140) scale(1.4)" stroke-width="1"/>
+<use href="#engrenagem" transform="translate(300 280) scale(1.1)" stroke-width="0.8"/>
+<use href="#engrenagem" transform="translate(520 120) scale(1.6)" stroke-width="1.2"/>
+<use href="#engrenagem" transform="translate(740 340) scale(0.9)" stroke-width="0.6"/>
+<use href="#engrenagem" transform="translate(960 180) scale(1.3)" stroke-width="1"/>
+<use href="#engrenagem" transform="translate(100 520) scale(1.2)" stroke-width="0.9"/>
+<use href="#engrenagem" transform="translate(420 560) scale(1.0)" stroke-width="0.7"/>
+<use href="#engrenagem" transform="translate(660 520) scale(1.4)" stroke-width="1.1"/>
+<use href="#engrenagem" transform="translate(900 600) scale(1.0)" stroke-width="0.8"/>
+<use href="#engrenagem" transform="translate(200 680) scale(1.1)" stroke-width="0.9"/>
+</g>
+<g fill="none" stroke="#8fa9c9" stroke-linecap="round" stroke-linejoin="round" opacity=".035">
+<g transform="translate(1010 690)" stroke-width="1.4"><circle r="36"/><circle r="14"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(0)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(30)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(60)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(90)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(120)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(150)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(180)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(210)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(240)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(270)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(300)"/><rect x="-6" y="-50" width="12" height="14" rx="3" transform="rotate(330)"/></g>
+<g transform="translate(210 710) scale(3.4)" stroke-width="1.4"><rect x="-24" y="-28" width="48" height="56" rx="8"/><rect x="-11" y="-56" width="22" height="30" rx="5"/><line x1="0" y1="-56" x2="0" y2="-76"/><circle cy="-82" r="6"/><line x1="-24" y1="-14" x2="24" y2="-14"/><line x1="-24" y1="-6" x2="24" y2="-6"/><line x1="-24" y1="2" x2="24" y2="2"/><line x1="0" y1="28" x2="0" y2="46"/><path d="M-15 46h30"/></g>
+<g transform="translate(1120 120) rotate(18) scale(4.2)" stroke-width="1.1"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g>
+</g>
+</svg>
+</div><header><img data-cantele alt="Cantele" style="width:58px;height:45px;object-fit:contain"><div><strong id="brand">Gabriel Cantele</strong><br><small>Mec Cantele • Sistema de gestão de oficina</small></div><span class="topspacer"></span><button class="secondary" id="inicioBtn" onclick="nav('inicio')">Início</button><small>Administrador</small><button class="secondary" id="logoutBtn">Sair</button></header><div id="syncStatus" role="status" aria-live="polite"></div><div class="layout"><main id="main"></main></div><footer>Mec Cantele • Desenvolvido por DoMaTECH</footer><dialog id="modal"></dialog><script>
+const $=id=>document.getElementById(id), money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const today=()=>dateKey(new Date());const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const grupos=['clientes','caminhoes','orcamentos','ordens','estoque','financeiro','funcionarios','agenda'];
+const empresaPadrao={id:'oficina',nome:'Gabriel Cantele',fantasia:'Mec Cantele',cnpj:'',endereco:'',email:''};
+function oficinaVazia(){return {...Object.fromEntries(grupos.map(g=>[g,[]])),config:{...empresaPadrao}}}
+function registro(grupo,dados){return {grupo,id:dados.id,dados}}
+let db=oficinaVazia();
+document.querySelectorAll('img[data-cantele]').forEach(img=>img.src=document.querySelector('link[rel="icon"]').href);
+const menus=[['inicio','?','Início'],['orcamentos','?','Orçamentos'],['clientes','?','Clientes'],['horas','?','Serviços']];let page='inicio';const schemas={funcionarios:[['nome','Nome'],['cargo','Cargo'],['tel','Telefone'],['valorHora','Valor da hora (R$)','number'],['horas','Horas diárias','number']],clientes:[['nome','Nome / Razão social'],['doc','CNPJ / CPF'],['tel','Telefone'],['email','E-mail'],['endereco','Endereço']],caminhoes:[['modelo','Modelo'],['categoria','Categoria',['Caminhão','Carreta','Camionete / utilitário','Máquina pesada','Máquina agrícola','Automóvel','Outro equipamento']],['marca','Marca'],['cliente','Cliente','clientes'],['placa','Placa (se houver)'],['chassi','Chassi'],['serie','Número de série'],['km','Quilometragem (km)','number'],['horimetro','Horímetro (h)','number']],ordens:[['cliente','Cliente'],['veiculo','Veículo / Máquina'],['descricao','Serviço'],['status','Situação',['Em execução','Aguardando peças','Finalizado']],['valor','Valor','number'],['data','Data','date']],estoque:[['nome','Peça'],['codigo','Código'],['quantidade','Quantidade','number'],['valor','Valor unitário','number'],['fornecedor','Fornecedor']],financeiro:[['descricao','Descrição'],['tipo','Tipo',['Entrada','Saída']],['valor','Valor','number'],['data','Data','date'],['status','Situação',['Pago','Pendente']]]};function nav(p){page=p;render();window.scrollTo(0,0)}function render(){$('brand').textContent=db.config.nome;if($('nav'))$('nav').innerHTML=menus.map(([k,i,n])=>`<button class="${page===k?'active':''}" onclick="nav('${k}')">${menuIcon(k)} <span>${n}</span></button>`).join('');if(page==='inicio')return home();if(page==='agenda')return agenda();if(page==='dashboard')return dashboard();if(page==='config')return config();if(page==='relatorios')return reports();if(page==='orcamentos')return budgets();if(page==='horas')return horas();let s=schemas[page];$('main').innerHTML=`<div class="pageBar"><button class="secondary homeBack" onclick="nav('inicio')">← Início</button><span class="pageContext">Cadastro</span></div><h2>${menus.find(x=>x[0]===page)[2]}</h2>${page==='clientes'?'<p class="pageSub">O CNPJ/CPF cadastrado aqui aparece automaticamente na cotação em PDF.</p>':''}<div class="toolbar"><button class="primary" onclick="edit()">+ Novo cadastro</button><input placeholder="Pesquisar..." oninput="rows(this.value)"></div><div class="tablewrap"><table><thead><tr>${s.map(x=>`<th>${x[1]}</th>`).join('')}<th>Ações</th></tr></thead><tbody id="rows"></tbody></table></div>`;rows('')}
+function rows(q){$('rows').innerHTML=db[page].filter(r=>JSON.stringify(r).toLowerCase().includes(q.toLowerCase())).map(r=>`<tr>${schemas[page].map(([k])=>`<td>${k==='status'?statusTag(r[k]):esc(r[k])}</td>`).join('')}<td><button class="secondary" onclick="edit('${r.id}')">Editar</button> ${page==='ordens'?`<button class="secondary" onclick="finalService('${r.id}')">Materiais utilizados / PDF</button>`:''} <button class="secondary" onclick="del('${r.id}')">Excluir</button></td></tr>`).join('')||'<tr><td colspan="8">Nenhum registro encontrado.</td></tr>'}function field([k,n,t],r){let v=r[k]??(t==='date'?today():'');let opts=t==='clientes'?db.clientes.map(x=>x.nome):t;return `<label>${n}${Array.isArray(opts)?`<select name="${k}" required><option value="">Selecione</option>${opts.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`:`<input name="${k}" type="${t||'text'}" ${t==='number'?'min="0" step="any"':''} ${k==='doc'?'placeholder="00.000.000/0000-00 ou 000.000.000-00"':''} value="${esc(v)}" ${k===schemas[page][0][0]||(t==='number'&&!['km','horimetro'].includes(k))?'required':''}>`}</label>`}function edit(id){let r=db[page].find(x=>x.id===id)||{};$('modal').innerHTML=`<h2>${id?'Editar':'Novo cadastro'}</h2><form id="editform"><div class="fields">${schemas[page].map(s=>field(s,r)).join('')}</div><div class="toolbar" style="margin-top:20px"><button class="primary">Salvar</button><button type="button" class="secondary" onclick="modal.close()">Cancelar</button></div></form>`;$('modal').showModal();$('editform').onsubmit=e=>{e.preventDefault();let obj={...r,...Object.fromEntries(new FormData(e.target)),id:id||uid()};if(page==='ordens'&&obj.status==='Finalizado'&&!r.baixa){alert('Finalize pelo botão Materiais utilizados / PDF.');return};gravar([registro(page,obj)])}}
+function del(id){if(page==='funcionarios'&&db.agenda.some(j=>String(j.tech)===id)){alert('Reatribua os agendamentos antes de excluir.');return}if(confirm('Excluir este registro?')){gravar([{grupo:page,id}])}}
+function stats(){let f=db.financeiro;return [f.filter(x=>x.tipo==='Entrada'&&x.status==='Pago').reduce((a,x)=>a+ +x.valor,0),db.orcamentos.length,db.ordens.filter(x=>x.status!=='Finalizado').length,f.filter(x=>x.tipo==='Entrada'&&x.status==='Pendente').reduce((a,x)=>a+ +x.valor,0)]}function dashboard(){let v=stats();let months=Array.from({length:6},(_,i)=>{let t=new Date();t.setDate(1);t.setMonth(t.getMonth()-5+i);return [t.toLocaleDateString('pt-BR',{month:'short'}),t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')]});let bars=months.map(m=>db.financeiro.filter(x=>x.tipo==='Entrada'&&x.status==='Pago'&&x.data.startsWith(m[1])).reduce((a,x)=>a+ +x.valor,0));let services=db.ordens.slice(-5).reverse();$('main').innerHTML=`<h2>Visão geral</h2><div class="quick"><button class="primary" onclick="nav('orcamentos');budget()">+ Novo orçamento</button><button class="secondary" onclick="nav('clientes');edit()">+ Cliente</button><button class="secondary" onclick="nav('caminhoes');edit()">+ Veículo / Máquina</button><button class="secondary" onclick="nav('ordens');edit()">+ Ordem de serviço</button></div><div class="cards">${['Faturamento','Orçamentos','Em manutenção','A receber'].map((n,i)=>`<div class="metric"><small>${n}</small><b>${i===0||i===3?money(v[i]):v[i]}</b></div>`).join('')}</div><div class="dashboard-panels"><div class="panel"><h3>Faturamento mensal</h3><div class="bars">${bars.map(x=>`<div class="bar" style="height:${x/Math.max(1,...bars)*95}%" title="${money(x)}"></div>`).join('')}</div><div class="months">${months.map(x=>`<span>${x[0]}</span>`).join('')}</div></div><div class="panel"><h3>Serviços recentes</h3>${services.map(x=>`<div class="service"><b>${esc(x.veiculo)}</b><p><span class="dot" style="background:${x.status==='Finalizado'?'#36a56a':x.status==='Em execução'?'#d98b19':'#3979ce'}"></span>${esc(x.status)}</p></div>`).join('')||'Nenhum serviço cadastrado.'}</div></div>`}
+function horasDoMes(){
+  const agora=new Date(),mes=`${agora.getFullYear()}-${String(agora.getMonth()+1).padStart(2,'0')}`;
+  return (db.funcionarios||[]).reduce((soma,t)=>soma+Object.keys(t.dias||{}).filter(d=>d.startsWith(mes)).reduce((s,d)=>s+(Number(t.dias[d])||0),0),0);
+}
+function home(){
+  const equipe=(db.funcionarios||[]).length;
+  $('main').innerHTML=`<section class="home">
+    <div class="homeIntro">
+      <span class="homeKicker">Mec Cantele • Painel da oficina</span>
+      <h2>O que você quer fazer?</h2>
+    </div>
+    <div class="homeActions">
+      <button class="homeCard" onclick="nav('orcamentos')">
+        <span class="homeIcon">${menuIcon('orcamentos')}</span>
+        <span class="homeText"><strong>Orçamentos</strong><small>Criar, consultar e enviar cotações em PDF para o cliente.</small></span>
+        <span class="homeGo">Abrir <span>→</span></span>
+      </button>
+      <button class="homeCard" onclick="nav('clientes')">
+        <span class="homeIcon">${menuIcon('clientes')}</span>
+        <span class="homeText"><strong>Clientes</strong><small>Cadastrar clientes e consultar os dados de contato.</small></span>
+        <span class="homeGo">Abrir <span>→</span></span>
+      </button>
+      <button class="homeCard" onclick="nav('horas')">
+        <span class="homeIcon">${menuIcon('ordens')}</span>
+        <span class="homeText"><strong>Serviços</strong><small>Equipe, horas do dia e do mês e valor a pagar automaticamente.</small></span>
+        <span class="homeGo">Abrir <span>→</span></span>
+      </button>
+    </div>
+    <div class="homeSummary">
+      <div class="homeStat"><small>Orçamentos</small><b>${db.orcamentos.length}</b></div>
+      <div class="homeStat"><small>Clientes</small><b>${db.clientes.length}</b></div>
+      <div class="homeStat"><small>Horas no mês</small><b>${horasTexto(horasDoMes())}</b></div>
+    </div>
+  </section>`;
+}
+function budgets(){$('main').innerHTML=`<div class="pageBar"><button class="secondary homeBack" onclick="nav('inicio')">← Início</button><span class="pageContext">Cotações</span></div><h2>Orçamentos</h2><div class="toolbar"><button class="primary" onclick="budget()">+ Novo orçamento</button><input id="budgetSearch" placeholder="Buscar cliente ou equipamento" oninput="filterBudgets()"><select id="budgetStatus" style="width:auto" onchange="filterBudgets()"><option value="">Todos os status</option><option>Pendente</option><option>Enviado</option><option>Aprovado</option><option>Recusado</option></select></div><div class="panel tablewrap"><table><tr><th>Cliente</th><th>Veículo / Máquina</th><th>Total</th><th>Horas / prazo</th><th>Status</th><th>Ações</th></tr>${db.orcamentos.map(x=>`<tr data-budget="1" data-status="${esc(x.status)}"><td>${esc(x.cliente)}</td><td>${esc(x.veiculo)}</td><td>${money(x.total)}</td><td>${budgetProgress(x)}</td><td>${statusTag(x.status)}</td><td><button class="secondary" onclick="budget('${x.id}')">Abrir</button> <button class="secondary" onclick="del('${x.id}')">Excluir</button></td></tr>`).join('')}</table></div>`}function budget(id){let r=db.orcamentos.find(x=>x.id===id)||{itens:[],status:'Pendente'};$('modal').innerHTML=`<h2>${esc(db.config.nome)} — Orçamento</h2><form id="bf"><div class="fields"><label>Cliente<input name="cliente" required value="${esc(r.cliente)}" list="cl" oninput="atualizarCliente(this.value)" onchange="atualizarCliente(this.value)"></label><datalist id="cl">${db.clientes.map(x=>`<option value="${esc(x.nome)}" label="${esc([x.doc,x.tel].filter(Boolean).join(' • '))}">`).join('')}</datalist><label>Veículo / Máquina<input name="veiculo" required value="${esc(r.veiculo)}" list="tr"></label><datalist id="tr">${db.caminhoes.map(x=>`<option value="${esc([x.placa,x.modelo,x.serie].filter(Boolean).join(' · '))}">`).join('')}</datalist><label>Data<input name="data" type="date" value="${r.data||today()}" required></label><label>Status<select name="status">${['Pendente','Enviado','Aprovado','Recusado'].map(x=>`<option ${x===r.status?'selected':''}>${x}</option>`).join('')}</select></label></div><div class="clientInfo muted" id="clientInfo"></div><label>Descrição do serviço<textarea name="descricao">${esc(r.descricao)}</textarea></label><h3 style="margin-top:20px" id="hoursTitle">Horas e prazo do serviço</h3><div class="fields" id="hoursFields"><label>Horas trabalhadas (h)<input name="horasTrabalhadas" type="number" min="0" step="0.25" value="${r.horasTrabalhadas??''}" placeholder="0" oninput="calc()"></label><label>Horas a trabalhar (h)<input name="horasATrabalhar" type="number" min="0" step="0.25" value="${r.horasATrabalhar??''}" placeholder="0" oninput="calc()"></label><label>Prazo estimado para conclusão<input name="prazo" value="${esc(r.prazo||'')}" placeholder="Ex.: 3 dias úteis" oninput="calc()"></label></div><div class="hoursSummary" id="hoursSummary"></div><h3 style="margin-top:20px">Peças, materiais e mão de obra</h3><datalist id="stockNames">${db.estoque.map(x=>`<option value="${esc(x.nome)}">`).join('')}</datalist><div class="itemsGroup"><h4 class="itemsTitle">Peças e materiais</h4><div id="itemsPecas" class="itemsList"></div><p class="itemsEmpty" id="vazioPecas">Nenhuma peça adicionada.</p><div class="itemsTotal"><span>Total de peças e materiais</span><b id="subtotalPecas">R$ 0,00</b></div><button type="button" class="secondary addItem" onclick="addline({}, 'Peça')">+ Adicionar peça</button></div><div class="itemsGroup"><h4 class="itemsTitle">Serviços / mão de obra</h4><div id="itemsServicos" class="itemsList"></div><p class="itemsEmpty" id="vazioServicos">Nenhum serviço adicionado.</p><div class="itemsTotal"><span>Total de serviços / mão de obra</span><b id="subtotalServicos">R$ 0,00</b></div><button type="button" class="secondary addItem" onclick="addline({}, 'Serviço')">+ Adicionar serviço</button></div><div class="budgetTotals"><div class="budgetPart"><small>Peças e materiais</small><b id="totalPecas">R$ 0,00</b></div><div class="budgetPart"><small>Serviços / mão de obra</small><b id="totalServicos">R$ 0,00</b></div><div class="total" id="total">Total: R$ 0,00</div></div><div class="fields"><label>Condições de pagamento<input name="pagamento" value="${esc(r.pagamento)}"></label><label>Validade<input name="validade" value="${esc(r.validade||'15 dias')}"></label></div><label>Observações<textarea name="obs">${esc(r.obs)}</textarea></label>${db.config.cnpj?'':'<p class="cloudNote">Preencha o CNPJ da oficina em Configurações para incluí-lo na cotação.</p>'}<div class="toolbar" style="margin-top:16px"><button class="primary">Salvar orçamento</button><button type="button" class="secondary" onclick="pdfBudget('download')">Gerar PDF</button><button type="button" class="secondary" onclick="pdfBudget('print')">Imprimir</button><button type="button" class="secondary" onclick="pdfBudget('share')">Compartilhar PDF</button>${id&&r.status==='Aprovado'&&!r.convertido?`<button type="button" class="secondary" onclick="convert('${id}')">Gerar ordem de serviço</button>`:''}<button type="button" class="secondary" onclick="modal.close()">Fechar</button></div></form>`;$('bf').dataset.numero=r.numero||r.id||uid().toUpperCase();$('modal').showModal();atualizarCliente(r.cliente);(r.itens.length?r.itens:[]).forEach(x=>addline(x));atualizarVazios();calc();$('bf').onsubmit=e=>{e.preventDefault();let obj=budgetData();if(!obj.itens.length){alert('Adicione pelo menos uma peça ou serviço ao orçamento.');return}obj.id=id||uid();obj.numero=$('bf').dataset.numero;obj.convertido=!!r.convertido;gravar([registro('orcamentos',obj)])}}
+function addline(x={}, kind){
+  const tipo = kind || (x.kind === 'Serviço' ? 'Serviço' : x.kind === 'Material' ? 'Material' : 'Peça');
+  const host = tipo === 'Serviço' ? $('itemsServicos') : $('itemsPecas');
+  if(!host) return;
+  const div = document.createElement('div');
+  div.className = 'line';
+  div.dataset.kind = tipo;
+  div.innerHTML = `<label>Descrição<input class="desc" list="stockNames" placeholder="${tipo === 'Serviço' ? 'Serviço / mão de obra' : 'Peça ou material'}" required value="${esc(x.desc)}"></label><label>Quantidade<input class="qty" aria-label="Quantidade" type="number" min="0.001" step="any" value="${x.qty||1}" required oninput="calc()"></label><label>Valor unitário<input class="price" aria-label="Valor unitário" type="number" min="0" step=".01" value="${x.price||0}" required oninput="calc()"></label><button type="button" class="secondary" aria-label="Remover item" onclick="removerLinha(this)">×</button>`;
+  host.append(div);
+  atualizarVazios();
+  calc();
+}
+function removerLinha(btn){
+  btn.parentElement.remove();
+  atualizarVazios();
+  calc();
+}
+function atualizarVazios(){
+  for(const [id, vazio] of [['itemsPecas','vazioPecas'],['itemsServicos','vazioServicos']]){
+    const lista = $(id), aviso = $(vazio);
+    if(lista && aviso) aviso.classList.toggle('show', !lista.children.length);
+  }
+}
+function clientePorNome(nome){const alvo=String(nome||'').trim().toLowerCase();return db.clientes.find(c=>String(c.nome||'').trim().toLowerCase()===alvo)}
+function atualizarCliente(nome){
+  const el=$('clientInfo');if(!el)return;
+  const digitado=String(nome||'').trim();
+  if(!digitado){el.className='clientInfo muted';el.innerHTML='Selecione um cliente cadastrado para incluir CNPJ, telefone e endereço na cotação.';return}
+  const c=clientePorNome(digitado);
+  if(!c){el.className='clientInfo alert';el.innerHTML='Cliente não cadastrado. Cadastre em <b>Clientes</b> para o CNPJ e os dados saírem no PDF.';return}
+  const linhas=[];
+  if(c.doc)linhas.push('<b>CNPJ/CPF:</b> '+esc(c.doc));
+  if(c.tel)linhas.push('<b>Telefone:</b> '+esc(c.tel));
+  if(c.email)linhas.push('<b>E-mail:</b> '+esc(c.email));
+  if(c.endereco)linhas.push('<b>Endereço:</b> '+esc(c.endereco));
+  el.className='clientInfo';
+  el.innerHTML=linhas.length?linhas.join('<br>'):'Cliente cadastrado, mas sem CNPJ/CPF. Complete o cadastro em <b>Clientes</b>.';
+}
+function budgetData(){let r=Object.fromEntries(new FormData($('bf')));r.itens=[...document.querySelectorAll('.itemsList .line')].map(x=>({desc:x.querySelector('.desc').value,kind:x.dataset.kind,qty:+x.querySelector('.qty').value,price:+x.querySelector('.price').value}));r.horasTrabalhadas=Math.max(0,Number(r.horasTrabalhadas)||0);r.horasATrabalhar=Math.max(0,Number(r.horasATrabalhar)||0);r.prazo=(r.prazo||'').trim();r.total=Math.max(0,r.itens.reduce((a,x)=>a+x.qty*x.price,0));const cliente=clientePorNome(r.cliente);if(cliente)r.clienteDados={...cliente};return r}function horasTexto(v){return (Number(v)||0).toLocaleString('pt-BR',{maximumFractionDigits:2})+' h'}function budgetProgress(r){const trabalhadas=Number(r.horasTrabalhadas)||0,restantes=Number(r.horasATrabalhar)||0,total=trabalhadas+restantes,linhas=[];if(total){linhas.push(`${horasTexto(trabalhadas)} feitas`);linhas.push(`${horasTexto(restantes)} a trabalhar`)}if(r.prazo)linhas.push('Prazo: '+esc(r.prazo));return linhas.length?`<span class="execInfo">${linhas.join('<br>')}</span>`:'<span class="execInfo muted">—</span>'}function calc(){const r=budgetData(),pecas=r.itens.filter(x=>x.kind!=='Serviço').reduce((a,x)=>a+x.qty*x.price,0),servicos=r.itens.filter(x=>x.kind==='Serviço').reduce((a,x)=>a+x.qty*x.price,0);$('total').textContent='Total: '+money(r.total);if($('totalPecas'))$('totalPecas').textContent=money(pecas);if($('totalServicos'))$('totalServicos').textContent=money(servicos);if($('subtotalPecas'))$('subtotalPecas').textContent=money(pecas);if($('subtotalServicos'))$('subtotalServicos').textContent=money(servicos);const el=$('hoursSummary');if(!el)return;const trabalhadas=Number(r.horasTrabalhadas)||0,restantes=Number(r.horasATrabalhar)||0,total=trabalhadas+restantes,percentual=total?Math.round(trabalhadas/total*100):0;if(!total&&!r.prazo){el.hidden=true;el.innerHTML='';return}el.hidden=false;el.innerHTML=`<b>${horasTexto(trabalhadas)}</b> trabalhadas · <b>${horasTexto(restantes)}</b> a trabalhar · <b>${horasTexto(total)}</b> no total${total?` <span class="hoursBar"><i style="width:${percentual}%"></i></span> <small>${percentual}% concluído</small>`:''}${r.prazo?` · Prazo: <b>${esc(r.prazo)}</b>`:''}`}function shareBudget(){let r=budgetData();if(!$('bf').reportValidity())return;if(!r.itens.length){alert('Adicione pelo menos uma peça ou serviço ao orçamento.');return}let text=`${db.config.nome}\nOrçamento: ${r.cliente}\nVeículo: ${r.veiculo}\n`;if(r.horasTrabalhadas||r.horasATrabalhar)text+=`Horas trabalhadas: ${horasTexto(r.horasTrabalhadas)}\nHoras a trabalhar: ${horasTexto(r.horasATrabalhar)}\n`;if(r.prazo)text+=`Prazo estimado para conclusão: ${r.prazo}\n`;const pecas=r.itens.filter(x=>x.kind!=='Serviço'),servicos=r.itens.filter(x=>x.kind==='Serviço');if(pecas.length)text+='\nPEÇAS:\n'+pecas.map(x=>`${x.desc} — ${x.qty} x ${money(x.price)}`).join('\n')+'\n';if(servicos.length)text+='\nSERVIÇOS / MÃO DE OBRA:\n'+servicos.map(x=>`${x.desc} — ${x.qty} x ${money(x.price)}`).join('\n')+'\n';text+=`\nPeças: ${money(pecas.reduce((a,x)=>a+x.qty*x.price,0))}\nMão de obra: ${money(servicos.reduce((a,x)=>a+x.qty*x.price,0))}\nTotal: ${money(r.total)}`;window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')}function convert(id){let r=db.orcamentos.find(x=>x.id===id);if(r.convertido||r.status!=='Aprovado')return;const ordem={id:uid(),orcamento:r.id,itens:structuredClone(r.itens),cliente:r.cliente,veiculo:r.veiculo,descricao:r.itens.map(x=>x.desc).join(', '),status:'Em execução',valor:r.total,data:today()};gravar([registro('ordens',ordem),registro('orcamentos',{...r,convertido:true})],'ordens')}
+function horas() {
+  const opcoes = db.funcionarios.map(t => `<option value="${esc(t.id)}">${esc(t.nome || 'Sem nome')}</option>`).join('');
+  const form = db.funcionarios.length ? `<form id="formHoras" class="panel"><h3>Registrar horas do dia</h3><div class="fields"><label>Funcionário<select name="tech" required>${opcoes}</select></label><label>Data<input name="dia" type="date" required value="${today()}"></label><label>Horas trabalhadas no dia<input name="horas" type="number" min="0" step=".25" required placeholder="Ex.: 14"></label></div><button class="primary" type="submit">Registrar horas</button></form>` : '';
+  const hojeChave = dateKey(new Date());
+  const totalHoje = (db.funcionarios || []).reduce((s,t) => s + (Number((t.dias || {})[hojeChave]) || 0), 0);
+  const totalMes = horasDoMes();
+  const mesChave = hojeChave.slice(0, 7);
+  const valorMesEquipe = (db.funcionarios || []).reduce((soma, t) => {
+    const horas = Object.keys(t.dias || {}).filter(d => d.startsWith(mesChave)).reduce((s, d) => s + (Number(t.dias[d]) || 0), 0);
+    return soma + horas * (Number(t.valorHora) || 0);
+  }, 0);
+  $('main').innerHTML=`<div class="pageBar"><button class="secondary homeBack" onclick="nav('inicio')">← Início</button><span class="pageContext">Equipe e horas</span></div><h2>Serviços</h2>
+    <p class="pageSub">Horas trabalhadas por dia e total do mês.</p>
+    <div class="toolbar"><button class="primary" onclick="editFuncionario()">+ Novo funcionário</button></div>
+    <div class="cards hoursSummaryCards"><div class="metric"><small>Horas trabalhadas hoje (equipe)</small><b>${horasTexto(totalHoje)}</b></div><div class="metric"><small>Horas trabalhadas no mês (equipe)</small><b>${horasTexto(totalMes)}</b></div><div class="metric"><small>Valor da equipe no mês</small><b>${money(valorMesEquipe)}</b></div><div class="metric"><small>Funcionários</small><b>${(db.funcionarios||[]).length}</b></div></div>
+    <p class="hoursHelp"><b>Como funciona:</b> registre as horas de cada dia. O total do mês multiplica as horas pelo <b>valor da hora</b> de cada funcionário e soma a equipe automaticamente.</p>
+    ${form}
+    <div id="horarios"></div>`;
+  listarHoras();
+  const formHoras = document.getElementById('formHoras');
+  if (formHoras) formHoras.onsubmit = event => {
+    event.preventDefault();
+    const f = Object.fromEntries(new FormData(formHoras));
+    const total = Number(f.horas);
+    const dia = f.dia;
+    const tecnico = (db.funcionarios || []).find(t => t.id === f.tech);
+    if (!tecnico || !dia || !(total > 0)) return;
+    const dias = {...(tecnico.dias || {}), [dia]: total};
+    gravar([registro('funcionarios', {...tecnico, dias})], 'horas');
+  };
+}
+
+function listarHoras() {
+  const agora = new Date();
+  const mesAtual = `${agora.getFullYear()}-${String(agora.getMonth()+1).padStart(2,'0')}`;
+  const hoje = dateKey(agora);
+  const tecnicos = db.funcionarios || [];
+  const blocos = tecnicos.map(t => {
+    const dias = t.dias || {};
+    const diasMes = Object.keys(dias).filter(d => d.startsWith(mesAtual)).sort().reverse();
+    const totalMes = diasMes.reduce((s, d) => s + (Number(dias[d]) || 0), 0);
+    const totalHoje = Number(dias[hoje]) || 0;
+    const valorHora = Math.max(0, Number(t.valorHora) || 0);
+    const valorMes = totalMes * valorHora;
+    const listaDias = diasMes.map(d => {
+      const horasDia = Number(dias[d]) || 0;
+      const valorDia = valorHora ? ` <small>${money(horasDia * valorHora)}</small>` : '';
+      return `<div class="hoursDay"><span>${new Date(d + 'T12:00:00').toLocaleDateString('pt-BR')}</span><b>${horasTexto(horasDia)}${valorDia}</b></div>`;
+    }).join('');
+    return `<section class="panel" style="margin-top:14px">
+      <div class="employeeHead"><h3>${esc(t.nome || '—')}${t.cargo ? ' · '+esc(t.cargo) : ''}</h3>
+      <div class="toolbar compact"><button class="secondary" onclick="editFuncionario('${esc(t.id)}')">Editar</button><button class="secondary" onclick="delFuncionario('${esc(t.id)}')">Excluir</button></div></div>
+      <div class="cards">
+        <div class="metric"><small>Horas trabalhadas no mês</small><b>${horasTexto(totalMes)}</b></div>
+        <div class="metric"><small>Horas trabalhadas no dia</small><b>${horasTexto(totalHoje)}</b></div>
+        <div class="metric"><small>Valor da hora</small><b>${valorHora ? money(valorHora) : '—'}</b></div>
+        <div class="metric"><small>Total do mês</small><b>${valorHora ? money(valorMes) : '—'}</b></div>
+      </div>
+      ${valorHora ? '' : '<p class="hoursHint">Cadastre o valor da hora em <b>Editar</b> para calcular o total do mês.</p>'}
+      ${diasMes.length ? `<p class="hoursHint hoursDaysTitle">Horas por dia no mês (${diasMes.length} dia${diasMes.length===1?'':'s'}):</p><div class="hoursDays">${listaDias}</div>` : '<p class="hoursHint">Nenhuma hora registrada neste mês.</p>'}
+    </section>`;
+  }).join('');
+  $('horarios').innerHTML = tecnicos.length ? blocos : `<section class="panel"><h3>Nenhum funcionário cadastrado</h3><p>Cadastre a equipe para registrar as horas trabalhadas.</p></section>`;
+}
+
+function editFuncionario(id) {
+  const r = db.funcionarios.find(x => x.id === id) || {};
+  $('modal').innerHTML=`<h2>${id ? 'Funcionário' : 'Novo funcionário'}</h2><form id="funcionarioForm"><div class="fields"><label>Nome<input name="nome" required maxlength="140" value="${esc(r.nome)}"></label><label>Função<input name="cargo" maxlength="120" value="${esc(r.cargo)}"></label><label>Telefone<input name="tel" maxlength="40" value="${esc(r.tel)}"></label></div><div class="fields employeeFields" style="margin-top:12px"><label>Valor da hora (R$)<input name="valorHora" type="number" min="0" step=".01" value="${r.valorHora??''}" placeholder="Ex.: 45,00"></label><p class="hoursHint" style="margin:0;align-self:end">Usado para calcular o total do mês automaticamente.</p></div><div class="toolbar" style="margin-top:20px"><button class="primary">Salvar</button><button type="button" class="secondary" onclick="modal.close()">Cancelar</button></div></form>`;
+  const form = $('funcionarioForm');
+  form.onsubmit = event => {
+    event.preventDefault();
+    const f = Object.fromEntries(new FormData(form));
+    const valorHora = f.valorHora === '' ? null : Math.max(0, Number(f.valorHora) || 0);
+    const dados = {id: id || uid(), nome: f.nome.trim(), cargo: f.cargo.trim(), tel: f.tel.trim(), valorHora, horas: r.horas ?? null, dias: {...(r.dias || {})}};
+    gravar([registro('funcionarios', dados)], 'horas');
+  };
+  $('modal').showModal();
+}
+
+function delFuncionario(id) {
+  const t = (db.funcionarios || []).find(x => x.id === id);
+  if (!t) return;
+  if (!confirm(`Excluir ${t.nome || 'este funcionário'} e o histórico de horas?`)) return;
+  gravar([{ grupo: 'funcionarios', id }], 'horas');
+}
+
+function reports(){let v=stats(),out=db.financeiro.filter(x=>x.tipo==='Saída'&&x.status==='Pago').reduce((a,x)=>a+ +x.valor,0);$('main').innerHTML=`<h2>Relatórios</h2><div class="cards">${[['Receitas',money(v[0])],['Despesas',money(out)],['Saldo',money(v[0]-out)],['A receber',money(v[3])]].map(x=>`<div class="metric"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div><div class="panel"><button class="primary" onclick="backup()">Exportar dados (JSON)</button></div>`}function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='gestao-mec-cantele-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function config(){
+  const c=db.config;
+  $('main').innerHTML=`<h2>Configurações</h2><section class="panel"><h3>Dados da oficina para a cotação</h3>
+    <p><strong>${esc(c.nome)}</strong> • ${esc(c.fantasia)}</p>
+    <p>${c.cnpj?'CNPJ: '+esc(c.cnpj):'<span class="cloudNote">CNPJ ainda não informado.</span>'}</p>
+    <button class="primary" onclick="editarEmpresa()">Editar dados da oficina</button></section>
+    <section class="panel"><h3>Dados e backup</h3><p>Clientes, orçamentos e serviços são gravados no Firebase da Mec Cantele.</p>
+    <button class="secondary" onclick="backup()">Exportar backup</button>
+    ${temDadosAnteriores()?'<button class="secondary" onclick="importarAnteriores()">Importar cadastros deste navegador</button>':''}</section>`;
+}
+function editarEmpresa(){
+  const c=db.config;
+  $('modal').innerHTML=`<h2>Dados da oficina</h2><form id="empresaForm"><div class="fields">
+    <label>Nome / Razão social<input name="nome" maxlength="140" required value="${esc(c.nome)}"></label>
+    <label>Nome fantasia<input name="fantasia" maxlength="100" required value="${esc(c.fantasia)}"></label>
+    <label>CNPJ<input name="cnpj" maxlength="18" placeholder="00.000.000/0000-00" value="${esc(c.cnpj)}"></label>
+    <label>Endereço<input name="endereco" maxlength="240" value="${esc(c.endereco)}"></label>
+    <label>E-mail<input name="email" type="email" maxlength="160" value="${esc(c.email)}"></label></div>
+    <p><button class="primary">Salvar</button> <button type="button" class="secondary" onclick="modal.close()">Cancelar</button></p></form>`;
+  $('modal').showModal();
+  const form=$('empresaForm');
+  form.cnpj.oninput=()=>form.cnpj.setCustomValidity('');
+  form.onsubmit=event=>{
+    event.preventDefault();
+    const data=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
+    if(!data.nome || !data.fantasia){alert('Informe o nome e o nome fantasia da oficina.');return;}
+    const raw=data.cnpj.replace(/[./\s-]/g,'').toUpperCase();
+    if(data.cnpj && !/^[A-Z0-9]{12}[0-9]{2}$/.test(raw)){
+      form.cnpj.setCustomValidity('Informe o CNPJ completo, com 14 posições.');form.cnpj.reportValidity();return;
+    }
+    data.cnpj=raw.replace(/^(.{2})(.{3})(.{3})(.{4})(.{2})$/,'$1.$2.$3/$4-$5');
+    gravar([registro('config',{...c,...data,id:'oficina'})]);
+  };
+}
+function filterBudgets(){let q=$('budgetSearch').value.toLowerCase(),st=$('budgetStatus').value;document.querySelectorAll('[data-budget]').forEach(r=>r.hidden=!(r.textContent.toLowerCase().includes(q)&&(!st||r.dataset.status===st)))}function statusTag(v){let c=['Pago','Finalizado','Aprovado'].includes(v)?'good':['Pendente','Em execução'].includes(v)?'wait':v==='Recusado'?'bad':'';return `<span class="status ${c}">${esc(v)}</span>`}function menuIcon(k){let paths={dashboard:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',clientes:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M22 21v-2a4 4 0 0 0-3-4',caminhoes:'M2 5h13v13H2z M15 10h4l3 4v4h-7 M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4 M18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4',orcamentos:'M5 5h14v16H5z M9 3h6v4H9z M8 11h8 M8 15h8',horas:'M12 7v5l3 3 M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20',ordens:'M14 6l4 4 4-4a7 7 0 0 1-9 9l-7 7-4-4 7-7a7 7 0 0 1 9-9z',estoque:'M12 2l10 5v10l-10 5-10-5V7z M2 7l10 5 10-5 M12 12v10',financeiro:'M3 5h18v15H3z M15 10h6v5h-6z',relatorios:'M3 3v18h18 M7 16l5-6 4 3 5-8',config:'M12 2v4 M12 18v4 M2 12h4 M18 12h4 M5 5l3 3 M16 16l3 3 M5 19l3-3 M16 8l3-3 M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12'};return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[k]||paths.dashboard}"/></svg>`}if(innerWidth<=650)document.body.classList.add('collapsed');</script><script>
+let chosen=new Date();chosen.setHours(12,0,0,0);let month=new Date(chosen);let selected=null;const techs=()=>db.funcionarios;const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function agenda(){let jobs=db.agenda.filter(j=>j.dia===dateKey(chosen));let j=jobs.find(x=>x.id===selected)||jobs[0];let first=new Date(month.getFullYear(),month.getMonth(),1),days=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();$('main').innerHTML=`<div class="erpbar"><h2>Painel operacional</h2><small>OFICINA / AGENDA</small><button class="primary" onclick="jobEdit()">+ Agendar serviço</button></div><div class="erp"><section><div class="erpbox"><small>GESTÃO DE OFICINA • VISÃO DO DIA</small><div class="erpstats"><div><b>${jobs.length}</b><small>Serviços agendados</small></div><div><b style="color:#55d7a0">${jobs.filter(x=>x.status==='Em execução').length}</b><small>Em execução</small></div><div><b style="color:#ff9a60">${jobs.filter(x=>x.status==='Finalizado').length}</b><small>Finalizados</small></div></div></div><div class="erpbox"><div class="erpbar"><h3 style="margin:0 auto 0 0">Agenda da equipe</h3><button class="secondary" onclick="shiftDay(-1)">‹</button><small>${chosen.toLocaleDateString('pt-BR')}</small><button class="secondary" onclick="shiftDay(1)">›</button><button class="secondary" onclick="chosen=new Date();month=new Date(chosen);agenda()">Hoje</button></div><div style="overflow:auto"><div class="timeline"><div class="timehead"><span>PROFISSIONAL</span>${Array.from({length:8},(_,i)=>`<span>${String(i+8).padStart(2,'0')}:00</span>`).join('')}</div>${techs().map((t)=>`<div class="techrow"><div class="techname">◉ ${esc(t.nome)} • ${esc(t.cargo)}<br><small>${jobs.filter(x=>String(x.tech)===t.id).length} serviço(s)</small></div>${jobs.filter(x=>String(x.tech)===t.id).map(x=>`<button class="job ${x.status==='Finalizado'?'done':x.status==='Aguardando peças'?'wait':''}" style="grid-column:${x.start+2}/span ${x.dur};grid-row:1" onclick="selected='${x.id}';agenda()">${x.start+8}:00 – ${x.start+x.dur+8}:00<b>${esc(x.veiculo)}</b>${esc(x.servico)}<br>${esc(x.status)}</button>`).join('')}</div>`).join('')}</div></div><small>● Verde: execução &nbsp; ● Azul: aguardando &nbsp; ● Cinza: finalizado</small></div></section><section class="erpright"><div class="erpbox"><small>FICHA DO EQUIPAMENTO</small><h3 style="margin-top:10px">${j?esc(j.veiculo):'Nenhum serviço'}</h3>${j?`<p>${esc(j.servico)}</p><p>${statusTag(j.status)}</p><button class="secondary" onclick="jobEdit('${j.id}')">Editar agendamento</button>`:''}</div><div class="erpbox"><div class="erpbar"><button class="secondary" onclick="shiftMonth(-1)">‹</button><small style="flex:1;text-align:center">${month.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</small><button class="secondary" onclick="shiftMonth(1)">›</button></div><div class="cal">${['D','S','T','Q','Q','S','S'].map(x=>`<small>${x}</small>`).join('')}${'<span></span>'.repeat(first.getDay())}${Array.from({length:days},(_,i)=>`<button class="${dateKey(new Date(month.getFullYear(),month.getMonth(),i+1))===dateKey(chosen)?'sel':''}" onclick="pickDay(${i+1})">${i+1}</button>`).join('')}</div></div><div class="erpbox"><h3>Equipe técnica</h3>${techs().map((t)=>`<p>◉ ${esc(t.nome)} • ${esc(t.cargo)}<br><small>${jobs.filter(x=>String(x.tech)===t.id).reduce((a,x)=>a+x.dur,0)} h programadas / ${esc(t.horas)} h</small></p><hr>`).join('')}</div></section></div>`}
+function shiftDay(n){chosen.setDate(chosen.getDate()+n);month=new Date(chosen);agenda()}function shiftMonth(n){month=new Date(month.getFullYear(),month.getMonth()+n,1);agenda()}function pickDay(n){chosen=new Date(month.getFullYear(),month.getMonth(),n,12);agenda()}
+function jobEdit(id){if(!db.funcionarios.length){alert('Cadastre um funcionário primeiro.');nav('funcionarios');return}let j=db.agenda.find(x=>x.id===id)||{dia:dateKey(chosen),tech:db.funcionarios[0].id,start:0,dur:1,veiculo:'',servico:'',status:'Em execução'};let m=$('modal');m.innerHTML=`<h2>Agendamento de serviço</h2><form id="jobForm"><div class="fields"><label>Equipamento<input name="veiculo" required value="${esc(j.veiculo)}"></label><label>Serviço<input name="servico" required value="${esc(j.servico)}"></label><label>Data<input type="date" name="dia" required value="${j.dia}"></label><label>Profissional<select name="tech">${techs().map((t)=>`<option value="${esc(t.id)}" ${t.id===String(j.tech)?'selected':''}>${esc(t.nome)} • ${esc(t.cargo)}</option>`).join('')}</select></label><label>Início<select name="start">${Array.from({length:8},(_,i)=>`<option value="${i}" ${i===j.start?'selected':''}>${i+8}:00</option>`).join('')}</select></label><label>Duração (h)<input name="dur" type="number" min="1" max="8" required value="${j.dur}"></label><label>Status<select name="status">${['Em execução','Aguardando peças','Finalizado'].map(t=>`<option ${t===j.status?'selected':''}>${t}</option>`).join('')}</select></label></div><p><button class="primary">Salvar</button> <button type="button" class="secondary" onclick="$('modal').close()">Cancelar</button> ${id?`<button type="button" class="secondary" onclick="removeJob('${id}')">Excluir</button>`:''}</p></form>`;m.showModal();$('jobForm').onsubmit=async e=>{e.preventDefault();let x=Object.fromEntries(new FormData(e.target));for(let k of ['start','dur'])x[k]=Number(x[k]);if(x.start+x.dur>8||db.agenda.some(y=>y.id!==id&&y.dia===x.dia&&String(y.tech)===String(x.tech)&&x.start<y.start+y.dur&&y.start<x.start+x.dur)){alert('Horário fora do expediente ou já ocupado.');return}x.id=id||uid();if(!await gravar([registro('agenda',x)]))return;chosen=new Date(x.dia+'T12:00:00');month=new Date(chosen);selected=x.id;agenda()}}
+function removeJob(id){if(confirm('Excluir agendamento?')){gravar([{grupo:'agenda',id}])}}</script><script>
+async function pdfBudget(mode){
+  const form=$('bf');
+  if(!form.reportValidity())return;
+  const r=budgetData();if(!r.itens.length){alert('Adicione pelo menos uma peça ou serviço ao orçamento.');return}const company=db.config, client=r.clienteDados||clientePorNome(r.cliente)||{};
+  const final=!!form.dataset.final, number=form.dataset.numero;
+  const pdf=new jspdf.jsPDF(), left=15, right=195;
+  let y=0;
+
+  function pageHeader(){
+    pdf.cmd('q /GS1 gs 328.82 0 0 256.48 133.23 288.00 cm /Marca Do Q');
+    pdf.setFillColor(20,33,51);pdf.rect(0,0,210,34,'F');
+    pdf.image(14,3,24,18.72);
+    pdf.setTextColor(255);pdf.setFontSize(18);pdf.text('Gabriel Cantele',44,12);
+    pdf.setFontSize(9);pdf.text('MEC CANTELE  •  MANUTENÇÃO E MECÂNICA',44,19);
+    pdf.setFontSize(10);pdf.text((final?'RELATÓRIO FINAL':'COTAÇÃO / ORÇAMENTO')+'  •  '+number,left,29);
+    if(!final)pdf.text('WhatsApp: (49) 98871-8823',147,29);
+    pdf.setFillColor(228,99,51);pdf.rect(0,33.1,210,.9,'F');
+    pdf.setDrawColor(192,200,208);pdf.line(left,282,right,282);
+    pdf.setTextColor(80,91,104);pdf.setFontSize(8);
+    pdf.text('Gestão criada por DoMaTECH',left,288);
+    pdf.text('Página '+pdf.pages.length,174,288);
+    pdf.setTextColor(35,44,55);y=44;
+  }
+  function space(h){
+    if(y+h<=275)return false;
+    pdf.addPage();pageHeader();return true;
+  }
+  function line(text,size=10){
+    pdf.setFontSize(size);
+    for(const part of pdf.splitTextToSize(String(text),right-left)){
+      space(6);pdf.setFontSize(size);pdf.text(part,left,y);y+=5.5;
+    }
+  }
+  function section(label){
+    space(17);y+=3;pdf.setFillColor(236,241,246);pdf.rect(left,y-4,right-left,7,'F');
+    pdf.setFontSize(9);pdf.text(label,left+2,y+.5);y+=9;
+  }
+  function tableHeader(){
+    pdf.setFillColor(45,62,80);pdf.rect(left,y-4,right-left,7,'F');
+    pdf.setFontSize(9);pdf.setTextColor(255);
+    for(const [title,x] of [['Item / descrição',17],['Qtd.',116],['Unitário',134],['Subtotal',165]])pdf.text(title,x,y+1);
+    pdf.setTextColor(35,44,55);y+=9;
+  }
+  pageHeader();
+  line('Emissão: '+r.data.split('-').reverse().join('/')+'     |     Validade: '+(r.validade||'Não informada'));
+  section('EMPRESA EMITENTE');
+  line(company.nome+(company.fantasia?'  •  '+company.fantasia:''));
+  if(company.cnpj)line('CNPJ: '+company.cnpj);
+  if(company.endereco)line('Endereço: '+company.endereco);
+  if(company.email)line('E-mail: '+company.email);
+  section('CLIENTE E EQUIPAMENTO');
+  line('Cliente: '+r.cliente);
+  if(client.doc)line('CPF/CNPJ: '+client.doc);
+  if(client.tel)line('Telefone: '+client.tel);
+  if(client.email)line('E-mail: '+client.email);
+  if(client.endereco)line('Endereço: '+client.endereco);
+  line('Veículo / máquina: '+r.veiculo);
+  if(r.descricao)line('Descrição do serviço: '+r.descricao);
+
+  const trabalhadas=Number(r.horasTrabalhadas)||0, restantes=Number(r.horasATrabalhar)||0;
+  if(trabalhadas||restantes||r.prazo){
+    section('HORAS E PRAZO DO SERVIÇO');
+    if(trabalhadas||restantes){
+      line('Horas trabalhadas: '+horasTexto(trabalhadas));
+      line('Horas a trabalhar: '+horasTexto(restantes));
+      line('Carga horária total: '+horasTexto(trabalhadas+restantes));
+    }
+    if(r.prazo)line('Prazo estimado para conclusão: '+r.prazo);
+  }
+
+  const pecas = r.itens.filter(x=>x.kind!=='Serviço');
+  const servicos = r.itens.filter(x=>x.kind==='Serviço');
+  function printItens(lista){
+    for(const item of lista){
+      pdf.setFontSize(9);
+      const columns=[
+        [item.desc,17,95],
+        [Number(item.qty).toLocaleString('pt-BR',{maximumFractionDigits:6}),116,16],
+        [money(item.price),134,29], [money(item.qty*item.price),165,29]
+      ].map(([text,x,width])=>({x,lines:pdf.splitTextToSize(text,width)}));
+      const rows=Math.max(...columns.map(c=>c.lines.length));
+      for(let i=0;i<rows;i++){
+        if(space(8))tableHeader();
+        pdf.setFontSize(9);
+        for(const col of columns)if(i<col.lines.length)pdf.text(col.lines[i],col.x,y);
+        y+=4.7;
+      }
+      pdf.setDrawColor(210,216,223);pdf.line(left,y-1.6,right,y-1.6);y+=2.5;
+    }
+  }
+  function subtotalSecao(rotulo, valor){
+    space(14);
+    pdf.setFillColor(240,245,250);pdf.rect(left,y-4,right-left,8,'F');
+    pdf.setFontSize(10);pdf.setTextColor(35,44,55);
+    pdf.text(rotulo,left+2,y+1);
+    pdf.text(money(valor),155,y+1);
+    y+=10;
+  }
+  if(pecas.length){section('PEÇAS E MATERIAIS');tableHeader();printItens(pecas);subtotalSecao('TOTAL DE PEÇAS E MATERIAIS',pecas.reduce((s,x)=>s+x.qty*x.price,0));}
+  if(servicos.length){section('SERVIÇOS / MÃO DE OBRA');tableHeader();printItens(servicos);subtotalSecao('TOTAL DE SERVIÇOS / MÃO DE OBRA',servicos.reduce((s,x)=>s+x.qty*x.price,0));}
+  space(40);section('RESUMO FINANCEIRO');
+  const parts=r.itens.filter(x=>x.kind!=='Serviço').reduce((sum,x)=>sum+x.qty*x.price,0);
+  const labor=r.itens.filter(x=>x.kind==='Serviço').reduce((sum,x)=>sum+x.qty*x.price,0);
+  line('Peças e materiais: '+money(parts));line('Mão de obra (serviços): '+money(labor));
+  space(14);pdf.setFillColor(225,236,246);pdf.rect(left,y-4,right-left,10,'F');
+  pdf.setFontSize(13);pdf.text('TOTAL: '+money(r.total),left+2,y+2);y+=14;
+  line('Condições de pagamento: '+(r.pagamento||'A combinar'));
+  if(r.obs)line('Observações: '+r.obs);
+  space(12);y+=4;pdf.setDrawColor(110);pdf.line(left,y,93,y);y+=5;pdf.setFontSize(9);pdf.setTextColor(35,44,55);pdf.text('Aprovação do cliente',left,y);
+
+  const name=(final?'Relatorio-':'Orcamento-')+number+'.pdf';
+  if(mode==='print'){
+    pdf.autoPrint();
+    const url=pdf.output('bloburl');
+    const viewer=window.open(url,'_blank');
+    if(!viewer)pdf.save(name);
+    setTimeout(()=>URL.revokeObjectURL(url),120000);
+  }else if(mode==='share'){
+    const file=new File([pdf.output('blob')],name,{type:'application/pdf'});
+    if(navigator.canShare?.({files:[file]})){
+      try{await navigator.share({files:[file],title:final?'Relatório final':'Cotação Mec Cantele'});return;}
+      catch(error){if(error.name==='AbortError')return;}
+    }
+    pdf.save(name);alert('PDF salvo. Anexe o arquivo na conversa do cliente.');
+  }else pdf.save(name);
+}
+function finalService(id){const o=db.ordens.find(x=>x.id===id), b=db.orcamentos.find(x=>x.id===o.orcamento)||{};budget();const f=$('bf');f.dataset.final='1';$('hoursTitle').style.display='none';$('hoursFields').style.display='none';$('hoursSummary').style.display='none';f.dataset.numero=b.numero||o.id;f.cliente.value=o.cliente;f.veiculo.value=o.veiculo;f.data.value=o.finalData||today();f.descricao.value=o.descricao||'';f.pagamento.value=b.pagamento||'';f.obs.value=o.finalObs||'';$('itemsPecas').innerHTML='';$('itemsServicos').innerHTML='';(o.itens?.length?o.itens:[{}]).forEach(x=>addline(x));atualizarVazios();$('modal').querySelector('h2').textContent='Materiais utilizados — Ordem de serviço';f.querySelector('button.primary').textContent=o.baixa?'Serviço finalizado':'Confirmar utilização e finalizar';f.querySelector('button.primary').disabled=!!o.baixa; if(o.baixa){f.querySelectorAll('input,select,textarea').forEach(x=>x.disabled=true);f.querySelectorAll('button').forEach(x=>{if(/Adicionar|×/.test(x.textContent))x.disabled=true});f.querySelectorAll('input,select,textarea').forEach(x=>{x.disabled=false;x.style.pointerEvents='none';x.tabIndex=-1;x.addEventListener('keydown',e=>e.preventDefault())})}f.onsubmit=e=>{e.preventDefault();if(o.baixa)return;const r=budgetData(), usage=new Map();for(const x of r.itens.filter(x=>x.kind!=='Serviço')){const matches=db.estoque.filter(z=>z.nome.trim().toLowerCase()===x.desc.trim().toLowerCase());if(matches.length>1){alert('Nome duplicado no estoque: '+x.desc);return}if(matches.length===1)usage.set(matches[0],(usage.get(matches[0])||0)+x.qty);else if(!confirm('Item sem cadastro no estoque: '+x.desc+'. Confirmar como material externo?'))return}for(const [z,q] of usage)if(+z.quantidade<q){alert('Estoque insuficiente: '+z.nome);return}if(!confirm('Confirmar materiais utilizados e dar baixa no estoque?'))return;const alteracoes=Array.from(usage,([z,q])=>registro('estoque',{...z,quantidade:+z.quantidade-q}));
+alteracoes.push(registro('ordens',{...o,itens:r.itens,descricao:r.descricao,valor:r.total,status:'Finalizado',baixa:true,finalData:r.data,finalObs:r.obs}));
+gravar(alteracoes)};}
+</script><script>
+(function(){
+  const intro = document.getElementById('intro');
+  if(!intro) return;
+  const CHAVE = 'mec-cantele-intro-v1';
+  const DURACAO = 2000;
+  let timerFechar, timerLimpar, ativo = false;
+
+  function encerrar(){
+    if(!ativo) return;
+    ativo = false;
+    clearTimeout(timerFechar);
+    intro.classList.add('out');
+    timerLimpar = setTimeout(function(){
+      intro.classList.remove('show','out');
+      intro.setAttribute('aria-hidden','true');
+      document.documentElement.classList.remove('intro-open');
+    }, 640);
+  }
+
+  function mostrar(opcoes){
+    const forcar = !!(opcoes && opcoes.forcar);
+    if(!forcar){
+      try { if(sessionStorage.getItem(CHAVE)) return; } catch(e){}
+    }
+    try { sessionStorage.setItem(CHAVE,'1'); } catch(e){}
+    clearTimeout(timerFechar);
+    clearTimeout(timerLimpar);
+    intro.classList.remove('show','out');
+    void intro.offsetWidth;
+    intro.classList.add('show');
+    intro.setAttribute('aria-hidden','false');
+    document.documentElement.classList.add('intro-open');
+    ativo = true;
+    timerFechar = setTimeout(encerrar, DURACAO);
+  }
+
+  intro.addEventListener('click', function(e){
+    if(e.target === intro || e.target.classList.contains('introBg')) encerrar();
+  });
+  document.addEventListener('keydown', function(e){
+    if(ativo && e.key === 'Escape'){ e.preventDefault(); encerrar(); }
+  });
+
+  window.mostrarIntro = mostrar;
+  window.encerrarIntro = encerrar;
+  if(document.body.classList.contains('authenticated')) mostrar();
+})();
+</script><script type="module">
+import('./nuvem.js').catch(()=>{
+  document.getElementById('loginError').textContent='Não foi possível conectar ao Firebase. Confira a internet e recarregue a página.';
+});
+</script></body></html>
