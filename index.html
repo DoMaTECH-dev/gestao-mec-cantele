@@ -77,6 +77,13 @@ section>p.sub{color:#aab8ca;margin:0 0 16px}
 footer{border-top:1px solid #303744;padding:20px;text-align:center;color:#888;font-size:13px}
 footer a{color:#8dbaff}
 footer .areas{margin-top:8px}
+footer .legal{margin:12px 0 0}
+.linklike{background:none;border:0;padding:0;color:#8dbaff;font:inherit;cursor:pointer;text-decoration:underline}
+dialog{background:#1c222b;color:#edf1f7;border:1px solid #303947;border-radius:14px;padding:24px;max-width:640px;width:calc(100% - 40px)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h2{margin:0 0 12px;font-size:22px}
+dialog p{color:#cbd7e7}
+dialog .fechar{margin-top:16px;padding:10px 22px;border-radius:10px;border:1px solid #3b485b;background:#28313e;color:#fff;font-weight:700;cursor:pointer}
 @media(max-width:650px){.mapa{height:200px}}
 </style>
 </head>
@@ -173,6 +180,48 @@ footer .areas{margin-top:8px}
   <div class="areas">
     <a href="app/cliente.html">Área do cliente</a>
   </div>
+  <p class="legal">
+    <button type="button" class="linklike" data-legal="privacidade">Política de Privacidade</button>
+    <span aria-hidden="true"> | </span>
+    <button type="button" class="linklike" data-legal="termos">Termos de Uso</button>
+    <span aria-hidden="true"> | </span>
+    <button type="button" class="linklike" data-legal="cookies">Política de Cookies</button>
+  </p>
 </footer>
+<dialog id="legalDialog">
+  <h2 id="legalTitulo"></h2>
+  <div id="legalTexto"></div>
+  <button type="button" class="fechar" id="legalFechar">Fechar</button>
+</dialog>
+<script>
+var LEGAL = {
+  privacidade: { titulo: "Política de Privacidade", texto:
+    "<p>A Mec Cantele coleta apenas os dados necessários para o atendimento: nome e e-mail no cadastro da área do cliente, e o que você enviar ao falar com a oficina pelo WhatsApp.</p>" +
+    "<p>Esses dados são usados somente para identificar você, preparar orçamentos, agendar serviços e entrar em contato sobre o seu veículo ou máquina.</p>" +
+    "<p>Não vendemos nem compartilhamos os seus dados com terceiros para propaganda. Os dados ficam guardados apenas enquanto forem necessários para o atendimento.</p>" +
+    "<p>O site usa conexão segura (HTTPS) e a sua senha fica guardada de forma protegida. Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento, falando com a oficina pelo WhatsApp (49) 98871-8823.</p>" },
+  termos: { titulo: "Termos de Uso", texto:
+    "<p>Ao usar este site e a área do cliente, você concorda com estes termos.</p>" +
+    "<p>Os orçamentos feitos pelo WhatsApp são uma estimativa e podem mudar após a avaliação do veículo ou da máquina na oficina.</p>" +
+    "<p>Os serviços são realizados na oficina ou no local, conforme combinado com o Gabriel. Os valores e as formas de pagamento são combinados diretamente com a oficina.</p>" +
+    "<p>Você é responsável pelas informações que cadastrar. A Mec Cantele pode alterar os serviços e os conteúdos do site a qualquer momento, sem aviso prévio.</p>" },
+  cookies: { titulo: "Política de Cookies", texto:
+    "<p>Este site usa apenas recursos essenciais para funcionar: o armazenamento do navegador guarda a sua sessão (login) na área do cliente.</p>" +
+    "<p>O mapa do Google embutido nesta página pode definir cookies do Google para funcionar.</p>" +
+    "<p>Não usamos cookies de publicidade nem de rastreamento de terceiros.</p>" +
+    "<p>Se você limpar os dados do navegador, precisará entrar novamente na sua conta — o seu cadastro continua salvo no sistema.</p>" }
+};
+var dlg = document.getElementById("legalDialog");
+document.querySelectorAll("[data-legal]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var doc = LEGAL[btn.getAttribute("data-legal")];
+    document.getElementById("legalTitulo").textContent = doc.titulo;
+    document.getElementById("legalTexto").innerHTML = doc.texto;
+    dlg.showModal();
+  });
+});
+document.getElementById("legalFechar").addEventListener("click", function(){ dlg.close(); });
+dlg.addEventListener("click", function(e){ if(e.target === dlg) dlg.close(); });
+</script>
 </body>
 </html>
