@@ -37,7 +37,7 @@ save(name){let a=document.createElement('a');a.href=this.output('bloburl');a.dow
 #loginScreen .loginBg svg,.appBg svg{display:block;width:100%;height:100%}
 .loginWrap{width:min(1040px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);align-items:center;gap:clamp(30px,6vw,96px);position:relative}
 .loginIdentity{text-align:center}
-.loginIdentity img{display:block;object-fit:contain;width:clamp(190px,28vw,350px);height:auto;margin:auto}
+.loginIdentity img{display:block;object-fit:contain;width:clamp(220px,32vw,400px);height:auto;margin:auto}
 .loginIdentity p{color:#cbd7e7;font-weight:600;font-size:11px;letter-spacing:.22em;text-transform:uppercase}
 .loginCard h1{margin-top:0}.loginCard form{margin-bottom:0}
 .loginCard .primary:hover{background:#cc5125}
@@ -47,7 +47,7 @@ save(name){let a=document.createElement('a');a.href=this.output('bloburl');a.dow
 #syncStatus[data-state="wait"]{color:#ffd698}
 body:not(.authenticated) #syncStatus{display:none}
 .cloudNote{font-size:13px;color:#f4ca81}
-@media(max-width:740px){#loginScreen{padding:20px 16px}.loginWrap{grid-template-columns:minmax(0,420px);justify-content:center;gap:16px}.loginIdentity img{width:120px}.loginIdentity p{display:none}#loginScreen .loginCard{padding:24px}}
+@media(max-width:740px){#loginScreen{padding:20px 16px}.loginWrap{grid-template-columns:minmax(0,420px);justify-content:center;gap:16px}.loginIdentity img{width:150px}.loginIdentity p{display:none}#loginScreen .loginCard{padding:24px}}
 .appBg{display:none}
 body.authenticated .appBg{display:block;position:fixed;inset:0;z-index:0;pointer-events:none}
 body.authenticated>.layout,body.authenticated>footer{position:relative;z-index:1}
