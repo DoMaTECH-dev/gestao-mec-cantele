@@ -133,6 +133,8 @@ body.authenticated main{max-width:1180px;margin:0 auto;padding:30px clamp(16px,3
 .primary:hover{background:linear-gradient(180deg,#f0f4f8,#dbe4ee)!important}
 .secondary{background:#465366!important;border-color:#5b6a7e!important;color:#e8eef6!important}
 .secondary:hover{background:#55647a!important;border-color:#6d7d92!important}
+.configGear{width:34px;height:34px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.configGear svg{width:18px;height:18px}
 #loginScreen .loginCard .primary{background:linear-gradient(180deg,#3f9572,#2b7255)!important;border-color:#2b7255!important;color:#fff!important}
 #loginScreen .loginCard .primary:hover{background:linear-gradient(180deg,#4aa780,#348566)!important}
 /* Remove o quadrado azul de foco ao clicar/tocar nos botões */
@@ -252,10 +254,10 @@ html.intro-open,html.intro-open body{overflow:hidden!important}
 <g transform="translate(1120 120) rotate(18) scale(4.2)" stroke-width="1.1"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g>
 </g>
 </svg>
-</div><header><img data-cantele alt="Cantele" style="width:58px;height:45px;object-fit:contain"><div><strong id="brand">Gabriel Cantele</strong><br><small>Mec Cantele • Sistema de gestão de oficina</small></div><span class="topspacer"></span><button class="secondary" id="inicioBtn" onclick="nav('inicio')">Início</button><small>Administrador</small><button class="secondary" id="logoutBtn">Sair</button></header><div id="syncStatus" role="status" aria-live="polite"></div><div class="layout"><main id="main"></main></div><footer>Mec Cantele • Desenvolvido por DoMaTECH • Copyright 2026 Todos os direitos reservados</footer><dialog id="modal"></dialog><script>
+</div><header><img data-cantele alt="Cantele" style="width:58px;height:45px;object-fit:contain"><div><strong id="brand">Gabriel Cantele</strong><br><small>Mec Cantele • Sistema de gestão de oficina</small></div><button class="secondary configGear" onclick="nav('config')" title="Configurações" aria-label="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v4 M12 18v4 M2 12h4 M18 12h4 M5 5l3 3 M16 16l3 3 M5 19l3-3 M16 8l3-3 M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12"/></svg></button><span class="topspacer"></span><button class="secondary" id="inicioBtn" onclick="nav('inicio')">Início</button><small>Administrador</small><button class="secondary" id="logoutBtn">Sair</button></header><div id="syncStatus" role="status" aria-live="polite"></div><div class="layout"><main id="main"></main></div><footer>Mec Cantele • Desenvolvido por DoMaTECH • Copyright 2026 Todos os direitos reservados</footer><dialog id="modal"></dialog><script>
 const $=id=>document.getElementById(id), money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const today=()=>dateKey(new Date());const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const grupos=['clientes','caminhoes','orcamentos','ordens','estoque','financeiro','funcionarios','agenda'];
-const empresaPadrao={id:'oficina',nome:'Gabriel Cantele',fantasia:'Mec Cantele',cnpj:'',endereco:'',email:''};
+const empresaPadrao={id:'oficina',nome:'Gabriel Cantele',fantasia:'Mec Cantele',cnpj:'',telefone:'',endereco:'',email:''};
 function oficinaVazia(){return {...Object.fromEntries(grupos.map(g=>[g,[]])),config:{...empresaPadrao}}}
 function registro(grupo,dados){return {grupo,id:dados.id,dados}}
 let db=oficinaVazia();
@@ -440,6 +442,7 @@ function config(){
   $('main').innerHTML=`<h2>Configurações</h2><section class="panel"><h3>Dados da oficina para a cotação</h3>
     <p><strong>${esc(c.nome)}</strong> • ${esc(c.fantasia)}</p>
     <p>${c.cnpj?'CNPJ: '+esc(c.cnpj):'<span class="cloudNote">CNPJ ainda não informado.</span>'}</p>
+    ${c.telefone?'<p>Telefone: '+esc(c.telefone)+'</p>':''}
     <button class="primary" onclick="editarEmpresa()">Editar dados da oficina</button></section>
     <section class="panel"><h3>Dados e backup</h3><p>Clientes, orçamentos e serviços são gravados no Firebase da Mec Cantele.</p>
     <button class="secondary" onclick="backup()">Exportar backup</button>
@@ -451,6 +454,7 @@ function editarEmpresa(){
     <label>Nome / Razão social<input name="nome" maxlength="140" required value="${esc(c.nome)}"></label>
     <label>Nome fantasia<input name="fantasia" maxlength="100" required value="${esc(c.fantasia)}"></label>
     <label>CNPJ<input name="cnpj" maxlength="18" placeholder="00.000.000/0000-00" value="${esc(c.cnpj)}"></label>
+    <label>Telefone<input name="telefone" maxlength="40" placeholder="(49) 98871-8823" value="${esc(c.telefone)}"></label>
     <label>Endereço<input name="endereco" maxlength="240" value="${esc(c.endereco)}"></label>
     <label>E-mail<input name="email" type="email" maxlength="160" value="${esc(c.email)}"></label></div>
     <p><button class="primary">Salvar</button> <button type="button" class="secondary" onclick="modal.close()">Cancelar</button></p></form>`;
@@ -523,6 +527,7 @@ async function pdfBudget(mode){
   section('EMPRESA EMITENTE');
   line(company.nome+(company.fantasia?'  •  '+company.fantasia:''));
   if(company.cnpj)line('CNPJ: '+company.cnpj);
+  if(company.telefone)line('Telefone: '+company.telefone);
   if(company.endereco)line('Endereço: '+company.endereco);
   if(company.email)line('E-mail: '+company.email);
   section('CLIENTE E EQUIPAMENTO');
