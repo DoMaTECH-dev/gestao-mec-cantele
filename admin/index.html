@@ -13,20 +13,22 @@ function formaDoEmblema(){
 }
 // Gerador PDF local, sem dependências externas. Helvetica / WinAnsi.
 window.jspdf={jsPDF:class{
-constructor(){this.pages=[[]];this.fs=11;this.tc='0';this.fc='0';this.dc='0';}
+constructor(){this.pages=[[]];this.fs=11;this.tc='0';this.fc='0';this.dc='0';this.ff='F2';}
 cmd(s){this.pages.at(-1).push(s)} mm(v){return (v*72/25.4).toFixed(2)} color(a){return a.length===1?`${a[0]/255} g`:a.map(v=>(v/255).toFixed(3)).join(' ')+' rg'}
-setFillColor(...a){this.fc=this.color(a)} setTextColor(...a){this.tc=this.color(a)} setDrawColor(...a){this.dc=this.color(a).replace(/rg$/,'RG').replace(/g$/,'G')} setFontSize(n){this.fs=n}
+setFillColor(...a){this.fc=this.color(a)} setTextColor(...a){this.tc=this.color(a)} setDrawColor(...a){this.dc=this.color(a).replace(/rg$/,'RG').replace(/g$/,'G')} setFontSize(n){this.fs=n} setFont(a,b){this.ff='F2'}
 rect(x,y,w,h){this.cmd(`${this.fc} ${this.mm(x)} ${this.mm(297-y-h)} ${this.mm(w)} ${this.mm(h)} re f`)}
 line(x,y,x2,y2){this.cmd(`${this.dc} ${this.mm(x)} ${this.mm(297-y)} m ${this.mm(x2)} ${this.mm(297-y2)} l S`)}
 image(x,y,w,h){this.cmd(`q ${(w*72/25.4).toFixed(2)} 0 0 ${(h*72/25.4).toFixed(2)} ${(x*72/25.4).toFixed(2)} ${((297-y-h)*72/25.4).toFixed(2)} cm /Logo Do Q`)}
-text(s,x,y){for(const [i,t] of (Array.isArray(s)?s:[s]).entries()){let b='';for(const c of String(t)){let n=c.charCodeAt(0);n=({'—':151,'–':150,'•':149,'€':128,'’':146,'“':147,'”':148})[c]??n;b+=(n<=255?n:63).toString(16).padStart(2,'0')}this.cmd(`BT ${this.tc} /F1 ${this.fs} Tf ${this.mm(x)} ${this.mm(297-y-i*this.fs*.4)} Td <${b}> Tj ET`)}}
-splitTextToSize(s,w){const max=Math.max(1,Math.floor(w*72/25.4/(this.fs*.59)));return String(s).split('\n').flatMap(p=>{let out=[];while(p.length>max){let k=p.lastIndexOf(' ',max);if(k<1)k=max;out.push(p.slice(0,k));p=p.slice(k).trimStart()}return [...out,p]})}
+text(s,x,y){for(const [i,t] of (Array.isArray(s)?s:[s]).entries()){let b='';for(const c of String(t)){let n=c.charCodeAt(0);n=({'—':151,'–':150,'•':149,'€':128,'’':146,'“':147,'”':148})[c]??n;b+=(n<=255?n:63).toString(16).padStart(2,'0')}this.cmd(`BT ${this.tc} /${this.ff} ${this.fs} Tf ${this.mm(x)} ${this.mm(297-y-i*this.fs*.4)} Td <${b}> Tj ET`)}}
+splitTextToSize(s,w){const max=Math.max(1,Math.floor(w*72/25.4/(this.fs*(this.ff==='F2'?.62:.59))));return String(s).split('\n').flatMap(p=>{let out=[];while(p.length>max){let k=p.lastIndexOf(' ',max);if(k<1)k=max;out.push(p.slice(0,k));p=p.slice(k).trimStart()}return [...out,p]})}
 addPage(){this.pages.push([])} autoPrint(){this.printOnOpen=true}
 output(mode){
 const printAction=this.printOnOpen?' /OpenAction << /Type /Action /S /Named /N /Print >>':'';
 const o=[`<< /Type /Catalog /Pages 2 0 R${printAction} >>`,'','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
-  '<< /Type /ExtGState /ca 0.15 /CA 0.15 /BM /Multiply >>',...formaDoEmblema()];
-let kids=[];for(const p of this.pages){let id=o.length+1; kids.push(id+' 0 R');let stream=p.join('\n');o.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R >> /ExtGState << /GS1 4 0 R >> /XObject << /Logo 5 0 R /Marca 5 0 R >> >> /Contents ${id+1} 0 R >>`,`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`)}o[1]=`<< /Type /Pages /Count ${kids.length} /Kids [${kids.join(' ')}] >>`;let s='%PDF-1.4\n', offsets=[0];o.forEach((v,i)=>{offsets.push(s.length);s+=`${i+1} 0 obj\n${v}\nendobj\n`});let x=s.length;s+=`xref\n0 ${offsets.length}\n0000000000 65535 f \n`+offsets.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;let blob=new Blob([s],{type:'application/pdf'});return mode==='bloburl'?URL.createObjectURL(blob):blob}
+  '<< /Type /ExtGState /ca 0.32 /CA 0.32 /BM /Multiply >>',...formaDoEmblema()];
+o.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+const boldId=o.length;
+let kids=[];for(const p of this.pages){let id=o.length+1; kids.push(id+' 0 R');let stream=p.join('\n');o.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 ${boldId} 0 R >> /ExtGState << /GS1 4 0 R >> /XObject << /Logo 5 0 R /Marca 5 0 R >> >> /Contents ${id+1} 0 R >>`,`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`)}o[1]=`<< /Type /Pages /Count ${kids.length} /Kids [${kids.join(' ')}] >>`;let s='%PDF-1.4\n', offsets=[0];o.forEach((v,i)=>{offsets.push(s.length);s+=`${i+1} 0 obj\n${v}\nendobj\n`});let x=s.length;s+=`xref\n0 ${offsets.length}\n0000000000 65535 f \n`+offsets.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;let blob=new Blob([s],{type:'application/pdf'});return mode==='bloburl'?URL.createObjectURL(blob):blob}
 save(name){let a=document.createElement('a');a.href=this.output('bloburl');a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 }};
 </script>
@@ -493,8 +495,9 @@ async function pdfBudget(mode){
     pdf.cmd('q /GS1 gs 328.82 0 0 164.41 133.23 338.74 cm /Marca Do Q');
     pdf.setFillColor(20,33,51);pdf.rect(0,0,210,34,'F');
     pdf.image(14,3,30,15);
-    pdf.setTextColor(255);pdf.setFontSize(18);pdf.text('Gabriel Cantele',44,12);
-    pdf.setFontSize(9);pdf.text('MEC CANTELE  •  MANUTENÇÃO E MECÂNICA',44,19);
+    pdf.setTextColor(255);pdf.setFontSize(18);pdf.text('Gabriel Cantele',83,12);
+    pdf.setFontSize(9);pdf.text('Manutenção e Mecânica',87.5,19);
+    if(company.cnpj){pdf.setFontSize(9);pdf.setTextColor(190,200,210);pdf.text('CNPJ: '+company.cnpj,86,25);pdf.setTextColor(255);}
     pdf.setFontSize(10);pdf.text((final?'RELATÓRIO FINAL':'COTAÇÃO / ORÇAMENTO')+'  •  '+number,left,29);
     if(!final)pdf.text('WhatsApp: (49) 98871-8823',147,29);
     pdf.setFillColor(228,99,51);pdf.rect(0,33.1,210,.9,'F');
@@ -514,62 +517,72 @@ async function pdfBudget(mode){
       space(6);pdf.setFontSize(size);pdf.text(part,left,y);y+=5.5;
     }
   }
+  function espacar(s){return String(s).split('').join(' ');}
   function section(label){
-    space(14);y+=2;pdf.setFillColor(236,241,246);pdf.rect(left,y-4,right-left,6,'F');
-    pdf.setFontSize(9);pdf.text(label,left+2,y+.5);y+=8;
+    space(16);y+=2;pdf.setFillColor(63,149,114);pdf.rect(left,y-4,right-left,6,'F');
+    pdf.setFont('bold');pdf.setFontSize(9);pdf.setTextColor(255);pdf.text(espacar(label),left+2,y+.5);pdf.setTextColor(35,44,55);pdf.setFont('normal');y+=8;
   }
   function tableHeader(){
-    pdf.setFillColor(45,62,80);pdf.rect(left,y-4,right-left,7,'F');
-    pdf.setFontSize(9);pdf.setTextColor(255);
+    pdf.setFillColor(63,149,114);pdf.rect(left,y-4,right-left,7,'F');
+    pdf.setFont('bold');pdf.setFontSize(9);pdf.setTextColor(255);
     for(const [title,x] of [['Item / descrição',17],['Qtd.',116],['Unitário',134],['Subtotal',165]])pdf.text(title,x,y+1);
-    pdf.setTextColor(35,44,55);y+=9;
+    pdf.setTextColor(35,44,55);pdf.setFont('normal');y+=9;
   }
   // Colunas lado a lado: esquerda x=15 (82 mm), direita x=113 (82 mm), vão de 16 mm.
   const colW=82, colX2=left+colW+16;
   function colLines(text,size,w){pdf.setFontSize(size);return pdf.splitTextToSize(String(text),w);}
-  function colBlock(labelL,linesL,labelR,linesR){
-    const hL=12+linesL.reduce((s,t)=>s+colLines(t,10,colW).length,0)*5.5;
-    const hR=12+linesR.reduce((s,t)=>s+colLines(t,10,colW).length,0)*5.5;
+  function colBlock(labelL,nomeL,linesL,labelR,nomeR,linesR){
+    pdf.setFont('bold');
+    const nomeLW=colLines(nomeL,12,colW), nomeRW=colLines(nomeR,12,colW);
+    const detL=linesL.reduce((s,t)=>s+colLines(t,10,colW).length,0);
+    const detR=linesR.reduce((s,t)=>s+colLines(t,10,colW).length,0);
+    const hL=14+nomeLW.length*6.5+detL*5.5, hR=14+nomeRW.length*6.5+detR*5.5;
     space(Math.max(hL,hR)+4);
     const y0=y;
-    pdf.setFillColor(236,241,246);
-    pdf.rect(left,y0-4,colW,7,'F');pdf.rect(colX2,y0-4,colW,7,'F');
-    pdf.setFontSize(9);pdf.text(labelL,left+2,y0+.5);pdf.text(labelR,colX2+2,y0+.5);
+    pdf.setFillColor(240,248,244);pdf.rect(left,y0-4,colW,Math.max(hL,hR)+4,'F');pdf.rect(colX2,y0-4,colW,Math.max(hL,hR)+4,'F');
+    pdf.setFont('bold');pdf.setFontSize(8);pdf.setTextColor(63,149,114);
+    pdf.text(espacar(labelL),left+2,y0+.5);pdf.text(espacar(labelR),colX2+2,y0+.5);
+    pdf.setTextColor(35,44,55);
     y=y0+9;
-    for(const t of linesL){pdf.setFontSize(10);for(const part of colLines(t,10,colW)){pdf.text(part,left,y);y+=5.5;}}
-    const yL=y;
+    pdf.setFont('bold');pdf.setFontSize(12);
+    for(const part of nomeLW){pdf.text(part,left+2,y);y+=6.5;}
+    y+=1;
+    pdf.setFont('normal');pdf.setFontSize(10);
+    for(const t of linesL){for(const part of colLines(t,10,colW)){pdf.text(part,left+2,y);y+=5.5;}}
+    const yEndL=y;
     y=y0+9;
-    for(const t of linesR){pdf.setFontSize(10);for(const part of colLines(t,10,colW)){pdf.text(part,colX2,y);y+=5.5;}}
-    y=Math.max(yL,y)+4;
+    pdf.setFont('bold');pdf.setFontSize(12);
+    for(const part of nomeRW){pdf.text(part,colX2+2,y);y+=6.5;}
+    y+=1;
+    pdf.setFont('normal');pdf.setFontSize(10);
+    for(const t of linesR){for(const part of colLines(t,10,colW)){pdf.text(part,colX2+2,y);y+=5.5;}}
+    y=Math.max(yEndL,y)+4;
   }
   pageHeader();
-  line('Emissão: '+r.data.split('-').reverse().join('/')+'     |     Validade: '+(r.validade||'Não informada'));
-  const emitLines=[company.nome+(company.fantasia?'  •  '+company.fantasia:'')];
-  if(company.cnpj)emitLines.push('CNPJ: '+company.cnpj);
-  if(company.telefone)emitLines.push('Telefone: '+company.telefone);
-  if(company.endereco)emitLines.push('Endereço: '+company.endereco);
-  if(company.email)emitLines.push('E-mail: '+company.email);
-  const cliLines=['Cliente: '+r.cliente];
-  if(client.doc)cliLines.push('CPF/CNPJ: '+client.doc);
-  if(client.tel)cliLines.push('Telefone: '+client.tel);
-  if(client.email)cliLines.push('E-mail: '+client.email);
-  if(client.endereco)cliLines.push('Endereço: '+client.endereco);
-  cliLines.push('Veículo / máquina: '+r.veiculo);
-  if(r.descricao)cliLines.push('Descrição do serviço: '+r.descricao);
-  colBlock('EMPRESA EMITENTE',emitLines,'CLIENTE E EQUIPAMENTO',cliLines);
+  pdf.setTextColor(120,130,140);line('Emissão: '+r.data.split('-').reverse().join('/')+'     |     Validade: '+(r.validade||'Não informada'),9);pdf.setTextColor(35,44,55);
+  const cliDocLines=[];
+  if(client.doc)cliDocLines.push('CPF/CNPJ: '+client.doc);
+  if(client.tel)cliDocLines.push('Telefone: '+client.tel);
+  if(client.email)cliDocLines.push('E-mail: '+client.email);
+  if(client.endereco)cliDocLines.push('Endereço: '+client.endereco);
+  const descLines=[];
+  if(r.descricao)descLines.push('Descrição do serviço: '+r.descricao);
+  colBlock('CLIENTE',r.cliente,cliDocLines,'VEÍCULO / MÁQUINA',r.veiculo,descLines);
 
   const trabalhadas=Number(r.horasTrabalhadas)||0, restantes=Number(r.horasATrabalhar)||0;
   if(trabalhadas||restantes||r.prazo){
     section('HORAS E PRAZO DO SERVIÇO');
     if(trabalhadas||restantes){
       const hw=(right-left-16)/3;
-      const hcols=['Horas trabalhadas: '+horasTexto(trabalhadas).replace(' h','\u00A0h'),'Horas a trabalhar: '+horasTexto(restantes).replace(' h','\u00A0h'),'Carga horária total: '+horasTexto(trabalhadas+restantes).replace(' h','\u00A0h')];
-      const hwrapped=hcols.map(c=>colLines(c,10,hw));
-      const hrows=Math.max(...hwrapped.map(w=>w.length));
-      space(hrows*5.5+2);
-      const yh=y;
-      hwrapped.forEach((w,i)=>{pdf.setFontSize(10);w.forEach((part,j)=>pdf.text(part,left+i*(hw+8),yh+j*5.5));});
-      y=yh+hrows*5.5+2;
+      const hdata=[['Trabalhadas',horasTexto(trabalhadas)],['A trabalhar',horasTexto(restantes)],['Carga total',horasTexto(trabalhadas+restantes)]];
+      space(18);
+      pdf.setFillColor(240,248,244);pdf.rect(left,y-4,right-left,16,'F');
+      hdata.forEach(([lab,val],i)=>{
+        const x=left+i*(hw+8)+2;
+        pdf.setFont('bold');pdf.setFontSize(8);pdf.setTextColor(120,130,140);pdf.text(espacar(lab.toUpperCase()),x,y);
+        pdf.setFont('bold');pdf.setFontSize(13);pdf.setTextColor(35,44,55);pdf.text(val.replace(' h','\u00A0h'),x,y+7);
+      });
+      pdf.setFont('normal');pdf.setTextColor(35,44,55);y+=12;
     }
     if(r.prazo)line('Prazo estimado para conclusão: '+r.prazo);
   }
@@ -577,6 +590,7 @@ async function pdfBudget(mode){
   const pecas = r.itens.filter(x=>x.kind!=='Serviço');
   const servicos = r.itens.filter(x=>x.kind==='Serviço');
   function printItens(lista){
+    let zi=0;
     for(const item of lista){
       pdf.setFontSize(9);
       const columns=[
@@ -587,19 +601,23 @@ async function pdfBudget(mode){
       const rows=Math.max(...columns.map(c=>c.lines.length));
       for(let i=0;i<rows;i++){
         if(space(8))tableHeader();
+        if(zi%2===0){pdf.setFillColor(245,248,246);pdf.rect(left,y-3.5,right-left,4.5,'F');}
         pdf.setFontSize(9);
-        for(const col of columns)if(i<col.lines.length)pdf.text(col.lines[i],col.x,y);
+        for(const col of columns)if(i<col.lines.length){pdf.setFont(col.x===165?'bold':'normal');pdf.text(col.lines[i],col.x,y);}
+        pdf.setFont('normal');
         y+=4.5;
       }
-      pdf.setDrawColor(210,216,223);pdf.line(left,y-1.6,right,y-1.6);y+=1.5;
+      zi++;
+      y+=1.5;
     }
   }
   function subtotalSecao(rotulo, valor){
     space(14);
-    pdf.setFillColor(240,245,250);pdf.rect(left,y-4,right-left,8,'F');
-    pdf.setFontSize(10);pdf.setTextColor(35,44,55);
+    pdf.setFillColor(232,245,238);pdf.rect(left,y-4,right-left,8,'F');
+    pdf.setFont('bold');pdf.setFontSize(10);pdf.setTextColor(35,44,55);
     pdf.text(rotulo,left+2,y+1);
     pdf.text(money(valor),155,y+1);
+    pdf.setFont('normal');
     y+=9;
   }
   if(pecas.length){section('PEÇAS E MATERIAIS');tableHeader();printItens(pecas);subtotalSecao('TOTAL DE PEÇAS E MATERIAIS',pecas.reduce((s,x)=>s+x.qty*x.price,0));}
@@ -615,8 +633,8 @@ async function pdfBudget(mode){
   resL.forEach((p,i)=>pdf.text(p,left,yRes+i*5.5));
   resR.forEach((p,i)=>pdf.text(p,colX2,yRes+i*5.5));
   y=yRes+resRows*5.5+2;
-  space(14);pdf.setFillColor(225,236,246);pdf.rect(left,y-4,right-left,10,'F');
-  pdf.setFontSize(13);pdf.text('TOTAL: '+money(r.total),left+2,y+2);y+=13;
+  space(14);pdf.setFillColor(31,77,51);pdf.rect(left,y-4,right-left,10,'F');
+  pdf.setFont('bold');pdf.setFontSize(13);pdf.setTextColor(255);pdf.text('TOTAL: '+money(r.total),left+2,y+2);pdf.setTextColor(35,44,55);pdf.setFont('normal');y+=13;
   const condLines=['Condições de pagamento: '+(r.pagamento||'A combinar')];
   if(r.obs)condLines.push('Observações: '+r.obs);
   const condH=condLines.reduce((s,t)=>s+colLines(t,10,colW).length,0)*5.5;
