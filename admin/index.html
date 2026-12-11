@@ -513,8 +513,8 @@ async function pdfBudget(mode){
     }
   }
   function section(label){
-    space(17);y+=3;pdf.setFillColor(236,241,246);pdf.rect(left,y-4,right-left,7,'F');
-    pdf.setFontSize(9);pdf.text(label,left+2,y+.5);y+=9;
+    space(14);y+=2;pdf.setFillColor(236,241,246);pdf.rect(left,y-4,right-left,6,'F');
+    pdf.setFontSize(9);pdf.text(label,left+2,y+.5);y+=8;
   }
   function tableHeader(){
     pdf.setFillColor(45,62,80);pdf.rect(left,y-4,right-left,7,'F');
@@ -522,30 +522,52 @@ async function pdfBudget(mode){
     for(const [title,x] of [['Item / descrição',17],['Qtd.',116],['Unitário',134],['Subtotal',165]])pdf.text(title,x,y+1);
     pdf.setTextColor(35,44,55);y+=9;
   }
+  // Colunas lado a lado: esquerda x=15 (82 mm), direita x=113 (82 mm), vão de 16 mm.
+  const colW=82, colX2=left+colW+16;
+  function colLines(text,size,w){pdf.setFontSize(size);return pdf.splitTextToSize(String(text),w);}
+  function colBlock(labelL,linesL,labelR,linesR){
+    const hL=12+linesL.reduce((s,t)=>s+colLines(t,10,colW).length,0)*5.5;
+    const hR=12+linesR.reduce((s,t)=>s+colLines(t,10,colW).length,0)*5.5;
+    space(Math.max(hL,hR)+4);
+    const y0=y;
+    pdf.setFillColor(236,241,246);
+    pdf.rect(left,y0-4,colW,7,'F');pdf.rect(colX2,y0-4,colW,7,'F');
+    pdf.setFontSize(9);pdf.text(labelL,left+2,y0+.5);pdf.text(labelR,colX2+2,y0+.5);
+    y=y0+9;
+    for(const t of linesL){pdf.setFontSize(10);for(const part of colLines(t,10,colW)){pdf.text(part,left,y);y+=5.5;}}
+    const yL=y;
+    y=y0+9;
+    for(const t of linesR){pdf.setFontSize(10);for(const part of colLines(t,10,colW)){pdf.text(part,colX2,y);y+=5.5;}}
+    y=Math.max(yL,y)+4;
+  }
   pageHeader();
   line('Emissão: '+r.data.split('-').reverse().join('/')+'     |     Validade: '+(r.validade||'Não informada'));
-  section('EMPRESA EMITENTE');
-  line(company.nome+(company.fantasia?'  •  '+company.fantasia:''));
-  if(company.cnpj)line('CNPJ: '+company.cnpj);
-  if(company.telefone)line('Telefone: '+company.telefone);
-  if(company.endereco)line('Endereço: '+company.endereco);
-  if(company.email)line('E-mail: '+company.email);
-  section('CLIENTE E EQUIPAMENTO');
-  line('Cliente: '+r.cliente);
-  if(client.doc)line('CPF/CNPJ: '+client.doc);
-  if(client.tel)line('Telefone: '+client.tel);
-  if(client.email)line('E-mail: '+client.email);
-  if(client.endereco)line('Endereço: '+client.endereco);
-  line('Veículo / máquina: '+r.veiculo);
-  if(r.descricao)line('Descrição do serviço: '+r.descricao);
+  const emitLines=[company.nome+(company.fantasia?'  •  '+company.fantasia:'')];
+  if(company.cnpj)emitLines.push('CNPJ: '+company.cnpj);
+  if(company.telefone)emitLines.push('Telefone: '+company.telefone);
+  if(company.endereco)emitLines.push('Endereço: '+company.endereco);
+  if(company.email)emitLines.push('E-mail: '+company.email);
+  const cliLines=['Cliente: '+r.cliente];
+  if(client.doc)cliLines.push('CPF/CNPJ: '+client.doc);
+  if(client.tel)cliLines.push('Telefone: '+client.tel);
+  if(client.email)cliLines.push('E-mail: '+client.email);
+  if(client.endereco)cliLines.push('Endereço: '+client.endereco);
+  cliLines.push('Veículo / máquina: '+r.veiculo);
+  if(r.descricao)cliLines.push('Descrição do serviço: '+r.descricao);
+  colBlock('EMPRESA EMITENTE',emitLines,'CLIENTE E EQUIPAMENTO',cliLines);
 
   const trabalhadas=Number(r.horasTrabalhadas)||0, restantes=Number(r.horasATrabalhar)||0;
   if(trabalhadas||restantes||r.prazo){
     section('HORAS E PRAZO DO SERVIÇO');
     if(trabalhadas||restantes){
-      line('Horas trabalhadas: '+horasTexto(trabalhadas));
-      line('Horas a trabalhar: '+horasTexto(restantes));
-      line('Carga horária total: '+horasTexto(trabalhadas+restantes));
+      const hw=(right-left-16)/3;
+      const hcols=['Horas trabalhadas: '+horasTexto(trabalhadas).replace(' h','\u00A0h'),'Horas a trabalhar: '+horasTexto(restantes).replace(' h','\u00A0h'),'Carga horária total: '+horasTexto(trabalhadas+restantes).replace(' h','\u00A0h')];
+      const hwrapped=hcols.map(c=>colLines(c,10,hw));
+      const hrows=Math.max(...hwrapped.map(w=>w.length));
+      space(hrows*5.5+2);
+      const yh=y;
+      hwrapped.forEach((w,i)=>{pdf.setFontSize(10);w.forEach((part,j)=>pdf.text(part,left+i*(hw+8),yh+j*5.5));});
+      y=yh+hrows*5.5+2;
     }
     if(r.prazo)line('Prazo estimado para conclusão: '+r.prazo);
   }
@@ -565,9 +587,9 @@ async function pdfBudget(mode){
         if(space(8))tableHeader();
         pdf.setFontSize(9);
         for(const col of columns)if(i<col.lines.length)pdf.text(col.lines[i],col.x,y);
-        y+=4.7;
+        y+=4.5;
       }
-      pdf.setDrawColor(210,216,223);pdf.line(left,y-1.6,right,y-1.6);y+=2.5;
+      pdf.setDrawColor(210,216,223);pdf.line(left,y-1.6,right,y-1.6);y+=1.5;
     }
   }
   function subtotalSecao(rotulo, valor){
@@ -576,19 +598,33 @@ async function pdfBudget(mode){
     pdf.setFontSize(10);pdf.setTextColor(35,44,55);
     pdf.text(rotulo,left+2,y+1);
     pdf.text(money(valor),155,y+1);
-    y+=10;
+    y+=9;
   }
   if(pecas.length){section('PEÇAS E MATERIAIS');tableHeader();printItens(pecas);subtotalSecao('TOTAL DE PEÇAS E MATERIAIS',pecas.reduce((s,x)=>s+x.qty*x.price,0));}
   if(servicos.length){section('SERVIÇOS / MÃO DE OBRA');tableHeader();printItens(servicos);subtotalSecao('TOTAL DE SERVIÇOS / MÃO DE OBRA',servicos.reduce((s,x)=>s+x.qty*x.price,0));}
-  space(40);section('RESUMO FINANCEIRO');
+  space(34);section('RESUMO FINANCEIRO');
   const parts=r.itens.filter(x=>x.kind!=='Serviço').reduce((sum,x)=>sum+x.qty*x.price,0);
   const labor=r.itens.filter(x=>x.kind==='Serviço').reduce((sum,x)=>sum+x.qty*x.price,0);
-  line('Peças e materiais: '+money(parts));line('Mão de obra (serviços): '+money(labor));
+  const resL=colLines('Peças e materiais: '+money(parts),10,colW), resR=colLines('Mão de obra (serviços): '+money(labor),10,colW);
+  const resRows=Math.max(resL.length,resR.length);
+  space(resRows*5.5+2);
+  const yRes=y;
+  pdf.setFontSize(10);
+  resL.forEach((p,i)=>pdf.text(p,left,yRes+i*5.5));
+  resR.forEach((p,i)=>pdf.text(p,colX2,yRes+i*5.5));
+  y=yRes+resRows*5.5+2;
   space(14);pdf.setFillColor(225,236,246);pdf.rect(left,y-4,right-left,10,'F');
-  pdf.setFontSize(13);pdf.text('TOTAL: '+money(r.total),left+2,y+2);y+=14;
-  line('Condições de pagamento: '+(r.pagamento||'A combinar'));
-  if(r.obs)line('Observações: '+r.obs);
-  space(12);y+=4;pdf.setDrawColor(110);pdf.line(left,y,93,y);y+=5;pdf.setFontSize(9);pdf.setTextColor(35,44,55);pdf.text('Aprovação do cliente',left,y);
+  pdf.setFontSize(13);pdf.text('TOTAL: '+money(r.total),left+2,y+2);y+=13;
+  const condLines=['Condições de pagamento: '+(r.pagamento||'A combinar')];
+  if(r.obs)condLines.push('Observações: '+r.obs);
+  const condH=condLines.reduce((s,t)=>s+colLines(t,10,colW).length,0)*5.5;
+  space(Math.max(condH,12)+4);
+  const yBot=y;
+  condLines.forEach(t=>{pdf.setFontSize(10);for(const part of colLines(t,10,colW)){pdf.text(part,left,y);y+=5.5;}});
+  const yCond=y;
+  pdf.setDrawColor(110);pdf.line(colX2,yBot+6,colX2+colW,yBot+6);
+  pdf.setFontSize(9);pdf.setTextColor(35,44,55);pdf.text('Aprovação do cliente',colX2,yBot+11);
+  y=Math.max(yCond,yBot+14)+2;
 
   const name=(final?'Relatorio-':'Orcamento-')+number+'.pdf';
   if(mode==='print'){
