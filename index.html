@@ -73,7 +73,9 @@ section>p.sub{color:#b3c4b6;margin:0 0 16px}
 .card{background:#152019;border:1px solid #2c3f31;border-radius:14px;padding:20px}
 .endereco{font-size:18px}
 .endereco b{color:#fff}
-.mapa{height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.mapa{overflow:hidden;border-radius:12px}
+.mapa a{display:block}
+.mapa img{display:block;width:100%;height:320px;object-fit:cover;border:0}
 footer{border-top:1px solid #2c3f31;padding:20px;text-align:center;color:#8a9a8e;font-size:13px}
 footer a{color:#93d1ab}
 footer .legal{margin:12px 0 0}
@@ -83,7 +85,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog h2{margin:0 0 12px;font-size:22px}
 dialog p{color:#b3c4b6}
 dialog .fechar{margin-top:16px;padding:10px 22px;border-radius:10px;border:1px solid #3d5242;background:#1d2b21;color:#fff;font-weight:700;cursor:pointer}
-@media(max-width:650px){.mapa{height:200px}}
+@media(max-width:650px){.mapa img{height:240px}}
 </style>
 </head>
 <body>
@@ -103,7 +105,7 @@ dialog .fechar{margin-top:16px;padding:10px 22px;border-radius:10px;border:1px s
     <div class="card">
       <p class="endereco"><b>Endereço:</b> Rua Miguel Goetten Sobrinho, 323 — Santa Cecília, SC, CEP 89540-000</p>
       <div class="mapa" id="mapa">
-        <iframe title="Mapa — Mec Cantele" src="https://www.google.com/maps?q=-26.970221,-50.404687&amp;output=embed" style="width:100%;height:320px;border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=-26.970221%2C-50.404687" target="_blank" rel="noopener" aria-label="Abrir localização no Google Maps"><img src="mapa.png" alt="Mapa — Mec Cantele, Rua Miguel Goetten Sobrinho, 323, Santa Cecília, SC"></a>
       </div>
       <p style="margin:16px 0 0;text-align:center">
         <a class="btn btn-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=-26.970221%2C-50.404687" target="_blank" rel="noopener">Abrir no Google Maps</a>
