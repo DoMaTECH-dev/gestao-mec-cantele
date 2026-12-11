@@ -495,9 +495,9 @@ async function pdfBudget(mode){
     pdf.cmd('q /GS1 gs 328.82 0 0 164.41 133.23 338.74 cm /Marca Do Q');
     pdf.setFillColor(20,33,51);pdf.rect(0,0,210,34,'F');
     pdf.image(14,3,30,15);
-    pdf.setTextColor(255);pdf.setFontSize(18);pdf.text('Gabriel Cantele',83,12);
-    pdf.setFontSize(9);pdf.text('Manutenção e Mecânica',87.5,19);
-    if(company.cnpj){pdf.setFontSize(9);pdf.setTextColor(190,200,210);pdf.text('CNPJ: '+company.cnpj,86,25);pdf.setTextColor(255);}
+    pdf.setTextColor(255);pdf.setFontSize(18);pdf.text('Gabriel Cantele',147,12);
+    pdf.setFontSize(9);pdf.text('Manutenção e Mecânica',147,19);
+    if(company.cnpj){pdf.setFontSize(9);pdf.setTextColor(190,200,210);pdf.text('CNPJ: '+company.cnpj,147,25);pdf.setTextColor(255);}
     pdf.setFontSize(10);pdf.text((final?'RELATÓRIO FINAL':'COTAÇÃO / ORÇAMENTO')+'  •  '+number,left,29);
     if(!final)pdf.text('WhatsApp: (49) 98871-8823',147,29);
     pdf.setFillColor(228,99,51);pdf.rect(0,33.1,210,.9,'F');
