@@ -144,6 +144,9 @@ body.authenticated main{max-width:1180px;margin:0 auto;padding:30px clamp(16px,3
 button:focus:not(:focus-visible){outline:none!important}
 button:focus-visible{outline:2px solid #7b8da3!important;outline-offset:2px}
 input:focus,select:focus,textarea:focus{outline:2px solid #4f9b7a!important;outline-offset:1px}
+/* Preenchimento automático do navegador: manter caixa escura e texto claro */
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,input:-webkit-autofill:active{-webkit-box-shadow:0 0 0 1000px #182337 inset!important;box-shadow:0 0 0 1000px #182337 inset!important;-webkit-text-fill-color:#e2e8f4!important;caret-color:#e2e8f4;transition:background-color 9999s ease-in-out 0s}
+input:autofill{background:#182337!important;color:#e2e8f4!important}
 </style><style>
 /* Introdução cinematográfica de entrada */
 html.intro-open,html.intro-open body{overflow:hidden!important}
